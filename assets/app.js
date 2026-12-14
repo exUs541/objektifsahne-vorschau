@@ -18,6 +18,10 @@
       online: "Tickets online kaufen", venue: (p) => `oder ${p} im Haus`,
       yes: "Ja", noVoices: "Noch keine Stimmen. Sei die erste Stimme.", writeVoice: "Warst du dabei? Schreib uns.", post: "Beitrag ansehen",
       sample: "Beispiel", sampleName: "Vorname", sampleText: "Hier steht, was ein Gast über den Abend schreibt: was gefallen hat und worauf man sich einstellen kann.",
+      photo: "Foto", video: "Video", photos: "Fotos", pickYear: "Jahr wählen",
+      nPhotos: (n) => (n === 1 ? "1 Foto" : `${n} Fotos`), nVideos: (n) => (n === 1 ? "1 Video" : `${n} Videos`), close: "Schließen", prev: "Vorheriges", next: "Nächstes",
+      soon: "Nach der Vorstellung erscheinen hier Fotos und Videos vom Abend.", noShots: "Von diesem Abend gibt es noch keine Fotos und Videos.",
+      shotAlt: (kind, title) => `${kind} von „${title}“`,
       empty: "Zurzeit sind keine weiteren Termine veröffentlicht. Neue Vorstellungen kündigen wir hier und auf Instagram an.",
       noneNext: "Der nächste Termin wird bald bekannt gegeben.", shows: (n) => (n === 1 ? "1 Termin" : `${n} Termine`), in: "in",
       genre: { comedy: "Komödie", standup: "Stand-up", sketch: "Interaktive Comedy", theatre: "Theater", storytelling: "Erzähltheater", party: "Party", festival: "Festival" }
@@ -32,6 +36,10 @@
       online: "Online bilet al", venue: (p) => `ya da salonda ${p}`,
       yes: "Evet", noVoices: "Henüz yorum yok. İlk yorum sizden olsun.", writeVoice: "İzlediniz mi? Bize yazın.", post: "Gönderiyi gör",
       sample: "Örnek", sampleName: "Ad", sampleText: "Burada bir seyircinin gece hakkında yazdıkları yer alır: neyi beğendiği ve neye hazırlıklı olunabileceği.",
+      photo: "Fotoğraf", video: "Video", photos: "Fotoğraflar", pickYear: "Yıl seçin",
+      nPhotos: (n) => `${n} fotoğraf`, nVideos: (n) => `${n} video`, close: "Kapat", prev: "Önceki", next: "Sonraki",
+      soon: "Gösteriden sonra akşamın fotoğraf ve videoları burada yer alacak.", noShots: "Bu akşamdan henüz fotoğraf ya da video yok.",
+      shotAlt: (kind, title) => `“${title}” gösterisinden ${kind.toLowerCase()}`,
       empty: "Şu anda duyurulmuş başka etkinlik yok. Yeni gösterileri burada ve Instagram'da duyuruyoruz.",
       noneNext: "Bir sonraki tarih yakında duyurulacak.", shows: (n) => `${n} etkinlik`, in: "",
       genre: { comedy: "Komedi", standup: "Stand-up", sketch: "İnteraktif komedi", theatre: "Tiyatro", storytelling: "Anlatı tiyatrosu", party: "Parti", festival: "Festival" }
@@ -67,10 +75,13 @@
   const data = window.OKM_DATA || { programme: [], archive: [] };
   const all = [...data.programme].sort((a, b) => a.start.localeCompare(b.start));
   const upcoming = all.filter((e) => e.start > cutoff);
+  /* Gallery id of a past entry: title and date. Keep in step with pastId in src/events.mjs. */
+  const slug = (s) => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const archive = [
     ...all.filter((e) => e.start <= cutoff && e.status !== "cancelled")
-      .map((e) => ({ d: e.start.slice(0, 10), t: e.title, by: e.by || (e.kind === "own" ? "Objektif Sahne" : ""), page: e.id })),
-    ...data.archive
+      .map((e) => ({ id: e.id, d: e.start.slice(0, 10), t: e.title, by: e.by || (e.kind === "own" ? "Objektif Sahne" : ""), page: e.id, cover: e.image ? IMG + e.image : "" })),
+    ...(data.archive || []).map((a) => ({ ...a, id: a.id || `${slug(a.t)}-${a.d}`, cover: a.image ? IMG + a.image : a.img ? `${IMG}archive/${a.img}.webp` : "" }))
   ].sort((a, b) => b.d.localeCompare(a.d));
 
   /* ---------- next show ---------- */
@@ -195,6 +206,87 @@
         ${/^https:\/\//.test(v.link || "") ? `<a href="${esc(v.link)}" target="_blank" rel="noopener">${L.post}</a>` : ""}</li>`).join("")}</ul>`;
   });
 
+  /* ---------- photos and videos of a show: only what data/gallery.js lists, plus marked samples with ?beispiel ---------- */
+  const MEDIA = "../media/";
+  const SOURCE = { instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook", youtube: "YouTube" };
+  const SAMPLES = ["curtain-call", "entrikali-cast", "audience", "makeup", "stage-ensemble"]
+    .map((n) => ({ src: `${IMG}${n}.webp`, thumb: `${IMG}${n}.webp`, sample: true }))
+    .concat({ src: "../assets/video/festival-2025.mp4", still: `${IMG}fest-scene.webp`, thumb: `${IMG}fest-scene.webp`, video: true, sample: true });
+  const shotsOf = (id, samples = demo) => (window.OKM_GALLERY?.items || []).filter((m) => m.show === id).map((m) => {
+    const base = MEDIA + m.file.replace(/\.\w+$/, "");
+    return { ...m, src: MEDIA + m.file, still: `${base}.webp`, thumb: `${base}-s.webp`, video: /\.mp4$/i.test(m.file) };
+  }).concat(samples ? SAMPLES : []);
+
+  const ICON = (d) => `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  let box = null;
+  let shots = [];
+  let at = 0;
+  const viewer = () => {
+    if (box) return box;
+    box = document.createElement("dialog");
+    box.className = "lb";
+    box.innerHTML = `
+      <div class="lb-stage" data-lb-stage></div>
+      <p class="lb-cap" data-lb-cap></p>
+      <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="${L.close}">${ICON("M6 6l12 12M18 6L6 18")}</button>
+      <button class="lb-btn lb-prev" type="button" data-lb="-1" aria-label="${L.prev}">${ICON("M15 5l-7 7 7 7")}</button>
+      <button class="lb-btn lb-next" type="button" data-lb="1" aria-label="${L.next}">${ICON("M9 5l7 7-7 7")}</button>`;
+    document.body.append(box);
+    box.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("[data-lb]");
+      if (btn) btn.dataset.lb === "close" ? box.close() : show(at + Number(btn.dataset.lb));
+      else if (ev.target === box || ev.target.matches("[data-lb-stage]")) box.close();
+    });
+    box.addEventListener("keydown", (ev) => {
+      if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { ev.preventDefault(); show(at + (ev.key === "ArrowLeft" ? -1 : 1)); }
+    });
+    /* Swipe sideways on phones. */
+    let x0 = null;
+    box.addEventListener("pointerdown", (ev) => { x0 = ev.isPrimary && ev.pointerType !== "mouse" && ev.target.tagName !== "VIDEO" ? ev.clientX : null; });
+    box.addEventListener("pointerup", (ev) => {
+      if (x0 !== null && Math.abs(ev.clientX - x0) > 50) show(at + (ev.clientX < x0 ? 1 : -1));
+      x0 = null;
+    });
+    box.addEventListener("close", () => { $("[data-lb-stage]", box).innerHTML = ""; });
+    return box;
+  };
+  const show = (i) => {
+    at = (i + shots.length) % shots.length;
+    const m = shots[at];
+    const kind = m.video ? L.video : L.photo;
+    $("[data-lb-stage]", box).innerHTML = m.video
+      ? `<video src="${esc(m.src)}" poster="${esc(m.still)}" controls playsinline autoplay></video>`
+      : `<img src="${esc(m.src)}" alt="${esc(m.alt?.[lang] || (m.poster ? `${L.poster}: ${shots.title}` : L.shotAlt(kind, shots.title)))}">`;
+    $("[data-lb-cap]", box).innerHTML = `<span>${m.poster ? L.poster : m.sample ? L.sample : `${kind}: ${esc(m.by || "Objektif Kültür Merkezi")}${SOURCE[m.from] ? ` · ${SOURCE[m.from]}` : ""}`}${/^https:\/\//.test(m.link || "") ? ` <a href="${esc(m.link)}" target="_blank" rel="noopener">${L.post}</a>` : ""}</span>${shots.length > 1 ? `<span>${at + 1} / ${shots.length}</span>` : ""}`;
+    box.classList.toggle("is-single", shots.length < 2);
+  };
+
+  const openViewer = (list, i) => {
+    shots = list;
+    viewer().showModal();
+    show(i);
+  };
+
+  $$("[data-gallery]").forEach((grid) => {
+    const id = grid.dataset.gallery;
+    const list = shotsOf(id);
+    const e = all.find((x) => x.id === id);
+    if (!list.length) { grid.innerHTML = `<p class="ev-empty">${e && e.start > cutoff ? L.soon : L.noShots}</p>`; return; }
+    list.title = grid.dataset.galleryTitle;
+    grid.innerHTML = `<ul class="shots">${list.map((m, i) => `
+      <li${m.sample ? ' class="is-sample"' : ""}><button type="button" data-shot="${i}">
+        <img src="${esc(m.thumb)}" alt="${esc(m.alt?.[lang] || L.shotAlt(m.video ? L.video : L.photo, list.title))}" loading="lazy">
+        ${m.video ? `<span class="shot-play" aria-hidden="true"></span>` : ""}${m.sample ? `<span class="voice-tag">${L.sample}</span>` : ""}</button></li>`).join("")}
+    </ul>`;
+    grid.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("[data-shot]");
+      if (!btn) return;
+      openViewer(list, Number(btn.dataset.shot));
+    });
+  });
+  /* The pictures make the page longer after the browser jumped to #galerie: jump again. */
+  if (location.hash === "#galerie") $("#galerie")?.scrollIntoView();
+
   /* ---------- month overview ---------- */
   const months = $("[data-months]");
   if (months) {
@@ -236,21 +328,63 @@
     });
   }
 
-  /* ---------- archive ---------- */
-  const arch = $("[data-archive]");
-  if (arch) {
-    const years = new Map();
-    archive.forEach((e) => years.set(e.d.slice(0, 4), [...(years.get(e.d.slice(0, 4)) || []), e]));
-    const short = { day: "numeric", month: "short" };
-    arch.innerHTML = [...years].map(([y, list], i) => `
-      <details${i === 0 ? " open" : ""}>
-        <summary><b>${y}</b> <span>${L.shows(list.length)}</span></summary>
-        <ul>${list.map((e) => `
-          <li><time datetime="${e.d}">${fmt(e.d, short)}${e.end ? ` – ${fmt(e.end, short)}` : ""}</time>
-          <span><b>${e.page ? `<a href="${e.page}.html">${esc(e.t)}</a>` : esc(e.t)}</b>${e.by ? ` <i>${esc(e.by)}</i>` : ""}${e.at ? ` <i>${esc(e.at)}</i>` : ""}</span>${e.img ? `<a class="arch-poster" href="${IMG}archive/${e.img}.webp" target="_blank" rel="noopener"><img src="${IMG}archive/${e.img}.webp" alt="${L.poster}: ${esc(e.t)}" loading="lazy"></a>` : ""}</li>`).join("")}
-        </ul>
-      </details>`).join("");
-  }
+  /* ---------- past dates as cards: page "Rückblick" (all, by year) and programme (data-past="3", the latest) ---------- */
+  const demoIds = new Set(demo ? archive.slice(0, 3).map((e) => e.id) : []);
+  const mediaOf = (e) => shotsOf(e.id, demoIds.has(e.id));
+  const count = (list) => {
+    const v = list.filter((m) => m.video).length;
+    return [list.length - v && L.nPhotos(list.length - v), v && L.nVideos(v)].filter(Boolean).join(" · ");
+  };
+  const when = (e) => (e.end
+    ? `${fmt(e.d, { day: "numeric", month: "short" })} – ${fmt(e.end, { day: "numeric", month: "short", year: "numeric" })}`
+    : fmt(e.d, { day: "numeric", month: "short", year: "numeric" }));
+  const card = (e) => {
+    const media = mediaOf(e);
+    /* Cover: a released photo, else the poster, else a sample. */
+    const real = media.filter((m) => !m.sample);
+    const cover = (real.find((m) => !m.video) || real[0])?.thumb || e.cover || media[0]?.thumb;
+    const href = e.page ? `${e.page}.html${media.length && e.page !== "festival" ? "#galerie" : ""}` : "";
+    const face = cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : `<span class="past-type">${esc(e.t)}</span>`;
+    const by = [e.by, e.at].filter(Boolean).join(", ");
+    return `
+      <li class="past-card">
+        ${media.length || cover
+          ? `<button type="button" class="past-cover${e.whole && cover === e.cover ? " is-whole" : ""}" data-open="${e.id}" aria-label="${esc(`${media.length ? count(media) : L.poster}: ${e.t}`)}">${face}${media.length ? `<span class="past-count">${count(media)}</span>` : ""}${media.some((m) => m.sample) ? `<span class="voice-tag">${L.sample}</span>` : ""}</button>`
+          : `<div class="past-cover">${face}</div>`}
+        <p class="past-date"><time datetime="${e.d}">${when(e)}</time></p>
+        <h3>${href ? `<a href="${href}">${esc(e.t)}</a>` : esc(e.t)}</h3>
+        ${by ? `<p class="past-by">${esc(by)}</p>` : ""}
+      </li>`;
+  };
+  $$("[data-past]").forEach((box) => {
+    const latest = Number(box.dataset.past);
+    box.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("[data-open]");
+      if (!btn) return;
+      const e = archive.find((x) => x.id === btn.dataset.open);
+      const media = mediaOf(e);
+      const list = media.length ? media : [{ src: e.cover, thumb: e.cover, poster: true }];
+      list.title = e.t;
+      openViewer(list, 0);
+    });
+    if (latest) { box.innerHTML = `<ul class="past">${archive.slice(0, latest).map(card).join("")}</ul>`; return; }
+    const years = [...new Set(archive.map((e) => e.d.slice(0, 4)))];
+    const pick = (y) => {
+      $$("[data-year]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.year === y)));
+      const list = archive.filter((e) => e.d.startsWith(y));
+      $("[data-past-list]", box).innerHTML = `<h2 class="past-year">${y} <span>${L.shows(list.length)}</span></h2><ul class="past">${list.map(card).join("")}</ul>`;
+    };
+    box.innerHTML = `
+      <div class="filters past-years" role="group" aria-label="${L.pickYear}">${years.map((y) => `<button type="button" data-year="${y}" aria-pressed="false">${y}</button>`).join("")}</div>
+      <div data-past-list aria-live="polite"></div>`;
+    box.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("[data-year]");
+      if (!btn) return;
+      pick(btn.dataset.year);
+      history.replaceState(null, "", `${location.search}#${btn.dataset.year}`);
+    });
+    pick(years.includes(location.hash.slice(1)) ? location.hash.slice(1) : years[0]);
+  });
 
   /* ---------- calendar file (.ics) ---------- */
   const toUtcStamp = (local) => {

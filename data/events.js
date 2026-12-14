@@ -89,19 +89,27 @@ window.OKM_DATA = {
     }
   ],
 
-  /* Past dates. Short form: d = date, end = last day, t = title, by = company or performers, at = place if not in the house, page = page to link to, img = poster in assets/img/archive. */
+  /*
+   * Past dates, shown on the page "Rückblick". Short form:
+   *   d = date, end = last day, t = title, by = company or performers, at = place if not in the house,
+   *   page = page to link to, img = poster in assets/img/archive, image = picture in assets/img instead,
+   *   whole: true = show the whole picture (logos) instead of filling the card.
+   * Photos and videos of a past date: node src/add-media.mjs <date> <files>, see data/gallery.js.
+   * Its gallery id is title and date, e.g. "kabare-nostalji-2026-11-01". Changing the title or
+   * date of a past entry with photos? Give it id: "<old id>" so the photos stay with it.
+   */
   archive: [
-    { d: "2026-11-01", t: "Kabare Nostalji", by: "Objektif Sahne" },
-    { d: "2026-10-25", t: "Kurtuluş Destanı", by: "Objektif Sahne" },
-    { d: "2026-04-30", end: "2026-05-10", t: "2. Objektif Tiyatro Festivali", page: "festival" },
+    { d: "2026-11-01", t: "Kabare Nostalji", by: "Objektif Sahne", image: "poster-kabare-nostalji.webp" },
+    { d: "2026-10-25", t: "Kurtuluş Destanı", by: "Objektif Sahne", image: "poster-kurtulus-destani.webp" },
+    { d: "2026-04-30", end: "2026-05-10", t: "2. Objektif Tiyatro Festivali", page: "festival", image: "fest-logo.webp", whole: true },
     { d: "2025-10-28", t: "Seyfi Bey", by: "Armağan Çağlayan", at: "Stadthalle Fürth" },
     { d: "2025-10-25", t: "Heygidi Günler", by: "Behzat Uygur, Süheyl Uygur" },
     { d: "2025-10-19", t: "Kadınlar Matinesi", by: "DJ'ane Mehtap" },
     { d: "2025-10-18", t: "Sabotaj", by: "Barış Atay, Bülent Emrah Parlak" },
     { d: "2025-10-11", t: "Turkish Delight", by: "Tiyatro Yüz Yüze Berlin" },
     { d: "2025-10-03", t: "Kurulu Düzen", by: "Ferhat Kaya, Sinan Berksöz, Tuğçe Kep, Yusuf Sarıkaya" },
-    { d: "2025-09-28", t: "Entrikalı Dolap Komedyası", by: "Objektif Sahne" },
-    { d: "2025-05-23", end: "2025-06-01", t: "1. Objektif Tiyatro Festivali", page: "festival" },
+    { d: "2025-09-28", t: "Entrikalı Dolap Komedyası", by: "Objektif Sahne", image: "entrikali-cast.webp" },
+    { d: "2025-05-23", end: "2025-06-01", t: "1. Objektif Tiyatro Festivali", page: "festival", image: "fest-scene.webp" },
     { d: "2022-06-16", t: "Entrikalı Dolap Komedyası", by: "Objektif Sahne" },
     { d: "2022-04-03", t: "Hacivat ve Karagöz", by: "Objektif Sahne" },
     { d: "2022-03-20", t: "Karthoroz", by: "Objektif Sahne" },
