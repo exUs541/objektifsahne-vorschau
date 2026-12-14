@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Objektif Kültür Merkezi Nürnberg</title>
+<script>
+  // Last chosen language first, then the browser language, then German.
+  var saved; try { saved = localStorage.getItem("okm-lang"); } catch (e) {}
+  var lang = [saved].concat(navigator.languages || []).map(function (l) { return (l || "").slice(0, 2); })
+    .find(function (l) { return ["de", "tr"].includes(l); }) || "de";
+  location.replace(lang + "/index.html" + location.search);
+</script></head>
+<body><p><a href="de/index.html">Deutsch</a> <a href="tr/index.html">Türkçe</a></p></body></html>

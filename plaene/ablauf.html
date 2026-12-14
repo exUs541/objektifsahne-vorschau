@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wer macht was | Pläne</title>
+<link rel="stylesheet" href="plaene.css">
+<style>
+  /* strategy on one page */
+  .strategy { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 14px; }
+  @media (max-width: 860px) { .strategy { grid-template-columns: 1fr; } }
+  .strategy article { padding: 18px; display: grid; gap: 10px; align-content: start; background: var(--mist); }
+  .strategy article:first-child { background: var(--ink); color: #fff; }
+  .strategy h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+  .strategy article:first-child p { font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
+  .strategy ol, .strategy ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+
+  /* swimlane diagram */
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .9rem; color: var(--muted); }
+  .swim-scroll { overflow-x: auto; }
+  .swim { position: relative; display: grid; grid-template-columns: 130px repeat(7, minmax(112px, 1fr)); min-width: 920px; }
+  .swim .colhead { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 0 8px 8px; border-bottom: 2px solid var(--ink); align-self: end; }
+  .swim .lane { padding: 12px 10px; font-weight: 700; font-size: .92rem; border-left: 6px solid var(--c); background: color-mix(in srgb, var(--c) 10%, #fff); display: flex; align-items: center; }
+  .swim .cell { border-bottom: 1px solid var(--line); min-height: 100px; padding: 12px 8px; display: flex; align-items: center; justify-content: center; }
+  .swim .lane-bg { grid-column: 2 / -1; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--c) 4%, #fff); }
+  .step { position: relative; z-index: 2; width: 100%; max-width: 160px; text-align: left; font: inherit; font-size: .86rem; font-weight: 700; line-height: 1.25;
+    border: 2px solid var(--c); border-radius: 8px; background: #fff; padding: 8px; cursor: pointer; display: grid; gap: 4px; hyphens: auto; overflow-wrap: break-word; }
+  .step span { width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-size: .8rem; }
+  .step[aria-pressed="true"] { background: var(--c); color: #fff; box-shadow: 0 6px 18px rgb(36 35 34 / .25); }
+  .step[aria-pressed="true"] span { background: #fff; color: var(--c); }
+  .arrows { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: visible; }
+  .arrows #paths path { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .arrows text { font: 700 12px Archivo, sans-serif; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+  .detail { border: 2px solid var(--ink); border-radius: 8px; padding: 18px 20px; display: grid; gap: 12px; }
+  .detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }
+  .detail dt { font-weight: 700; }
+  .detail dd { margin: 0; }
+  .detail .nav { display: flex; gap: 8px; }
+  @media (max-width: 560px) { .detail dl { grid-template-columns: 1fr; gap: 2px; } .detail dd { margin-bottom: 10px; } }
+
+  /* phone: the same steps as a timeline */
+  .timeline { display: none; list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 820px) {
+    .swim-scroll, .legend, #detail { display: none; }
+    .timeline { display: grid; gap: 0; }
+  }
+  .timeline li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
+  .timeline .dot { display: grid; justify-items: center; }
+  .timeline .dot span { width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .85rem; }
+  .timeline .dot::after { content: ""; width: 2px; flex: 1; background: var(--line); min-height: 18px; }
+  .timeline li:last-child .dot::after { display: none; }
+  .timeline details { padding-bottom: 18px; }
+  .timeline summary { cursor: pointer; display: grid; gap: 2px; list-style: none; }
+  .timeline summary::-webkit-details-marker { display: none; }
+  .timeline summary small { color: var(--muted); font-weight: 700; }
+  .timeline .info { display: grid; gap: 6px; padding-top: 8px; font-size: .94rem; }
+  .handoff { font-size: .9rem; font-weight: 600; }
+
+  /* technical flow */
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; counter-reset: f; }
+  @media (max-width: 860px) { .flow { grid-template-columns: 1fr; gap: 30px; } }
+  .flow li { position: relative; background: var(--mist); padding: 16px; border-radius: 8px; display: grid; gap: 6px; align-content: start; counter-increment: f; }
+  .flow li h3::before { content: counter(f) " · "; color: var(--red); }
+  .flow li:not(:last-child)::after { content: "→"; position: absolute; right: -26px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; font-weight: 800; color: var(--red); }
+  @media (max-width: 860px) { .flow li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -30px; transform: translateX(-50%); } }
+  .flow code { font-size: .85rem; background: #fff; padding: 1px 5px; border-radius: 3px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+  .facts > div { border-left: 4px solid var(--ink); padding: 4px 0 4px 14px; display: grid; gap: 6px; }
+  .facts ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>Pläne zur neuen Webseite</b>
+  <a href="index.html">Übersicht</a><a href="baustellen.html">Was noch zu tun ist</a><a href="ablauf.html" aria-current="page">Wer macht was</a><a href="kampagne.html">Kampagne</a></div></nav>
+<main class="wrap">
+  <header class="head">
+    <h1>Wer macht was</h1>
+    <p class="lead">Das Ziel, die Rollen und der Weg einer Vorstellung von der Idee bis zur Auswertung.</p>
+    <nav class="toc"><a href="#ziel">Ziel</a><a href="#rollen">Rollen</a><a href="#ablauf">Ablauf</a><a href="#technik">Technik</a></nav>
+  </header>
+
+  <section class="block" id="ziel">
+    <header><h2>Ziel</h2></header>
+    <div class="strategy">
+      <article><h3>Ziel</h3><p>Mehr Menschen aus Nürnberg erleben das Objektif Kültür Merkezi: volle Vorstellungen, Publikum aus beiden Sprachgruppen, mehr junge Leute.</p></article>
+      <article><h3>Woran wir es merken</h3><ol>
+        <li>Mehr verkaufte Karten pro Vorstellung</li><li>Mehr Follower und Reichweite auf Instagram und Facebook</li>
+        <li>Mehr Beiträge mit #ObjektifSahne</li><li>Mehr Aufrufe im Google-Profil</li></ol>
+        <p class="note">Die Zielwerte legt der Vorstand fest.</p></article>
+      <article><h3>Wie wir es erreichen</h3><ol>
+        <li>Die Webseite ist die eine Stelle, auf die alles verweist.</li><li>Jede Vorstellung bekommt eine Kampagne mit festem Zeitplan.</li>
+        <li>Alle laden mit einem Klick persönlich ein.</li></ol></article>
+    </div>
+  </section>
+
+  <section class="block" id="rollen">
+    <header><h2>Rollen</h2><p class="lead">Eine Person kann mehrere Rollen haben. Wichtig ist nur, dass jede Rolle jemanden hat.</p></header>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Rolle</th><th scope="col">Kümmert sich um</th><th scope="col">Wer das sein kann</th></tr></thead>
+      <tbody id="roles"></tbody>
+    </table></div>
+  </section>
+
+  <section class="block" id="ablauf">
+    <header>
+      <h2>Ablauf einer Vorstellung</h2>
+      <p class="lead">Jede Zeile ist eine Rolle, jede Spalte ein Zeitraum. Die Pfeile zeigen, was eine Rolle an die nächste weitergibt.</p>
+      <p class="how">Tippe auf einen Schritt: Darunter steht, was genau zu tun ist und was danach passiert.</p>
+    </header>
+    <div class="swim-scroll"><div class="swim" id="swim"></div></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section class="block" id="technik">
+    <header><h2>Technik in vier Schritten</h2><p class="lead">So kommt ein neuer Termin auf die Seite. Etwa 15 Minuten pro Termin.</p></header>
+    <ol class="flow">
+      <li><h3>Eintragen</h3><p>Datum, Uhrzeit, Titel, Preis, Ticket-Link und zwei Sätze auf Deutsch und Türkisch in die Termin-Datei schreiben. Plakat dazulegen.</p><p class="note"><code>site/data/events.js</code></p></li>
+      <li><h3>Erzeugen</h3><p>Zwei Befehle bauen alle Seiten und die Bilder zum Teilen: ein Querbild für Chats, ein Hochformat-Bild für Status und Storys.</p><p class="note"><code>node src/build.mjs</code> · <code>node src/cards.mjs</code></p></li>
+      <li><h3>Hochladen</h3><p>Den Ordner <code>site</code> zum Hosting hochladen. Danach ist der Termin unter objektifsahne.de zu sehen.</p></li>
+      <li><h3>Teilen</h3><p>Ab jetzt kann jede und jeder über den Teilen-Knopf einladen, und die Kampagne beginnt.</p></li>
+    </ol>
+    <div class="facts">
+      <div><h3>Passiert von selbst</h3><ul>
+        <li>Startseite und Programm zeigen immer den nächsten Termin, mit „Heute“ und „Morgen“.</li>
+        <li>Drei Stunden nach Beginn wandert eine Vorstellung ins Archiv.</li>
+        <li>Abgesagte Termine verlieren Uhrzeit und Teilen-Knopf.</li></ul></div>
+      <div><h3>Macht die Seite bewusst nicht</h3><ul>
+        <li>Keine Cookies, keine Datenbank, keine Skripte von Facebook und Co.</li>
+        <li>Karten verkauft Eventim, die Seite verlinkt nur.</li>
+        <li>Formulare öffnen eine fertige E-Mail, gespeichert wird nichts.</li></ul></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Stand: Dezember 2026.</footer>
+
+<script>
+const ROLES = [
+  { id: "vorstand", name: "Vorstand", job: "Beschließt Termine und Preise, kümmert sich um Recht und Geld, wertet aus.", who: "Vorstandsmitglieder" },
+  { id: "programm", name: "Programm & Tickets", job: "Stimmt Termine mit Gästen und Ensemble ab und legt den Kartenverkauf bei Eventim an.", who: "Wer heute schon Gastspiele bucht" },
+  { id: "webseite", name: "Webseite", job: "Trägt Termine und Stimmen ein, erzeugt die Seiten und lädt sie hoch.", who: "Eine Person mit etwas Technik-Erfahrung" },
+  { id: "social", name: "Social Media", job: "Postet die Kampagne, antwortet auf Fragen, sammelt und prüft Publikumsstimmen.", who: "Wer Instagram und Facebook betreut" },
+  { id: "team", name: "Ensemble & Team", job: "Gestaltet Plakate, liefert Clips aus Proben, lädt persönlich ein, macht die Ansage.", who: "Ensemble, Technik, Helferinnen und Helfer" },
+  { id: "publikum", name: "Publikum & Partner", job: "Kommt, bringt Freunde mit, teilt die Einladung und schreibt danach eine Stimme.", who: "Stammpublikum, Familien, Vereine" }
+];
+const COLS = ["6–8 Wochen vorher", "4–6 Wochen vorher", "3 Wochen vorher", "Bis zum Abend", "Am Abend", "Danach", "1–2 Wochen danach"];
+/* lane: role id, col: index in COLS, to: [step number, label of what is handed over] */
+const STEPS = [
+  { n: 1, lane: "vorstand", col: 0, t: "Termin beschließen", what: "Datum, Uhrzeit und Preise festlegen. Bei Gastspielen den Vertrag abschließen.", result: "Ein fester Termin", help: ["programm"], time: "je nach Absprache", to: [[2, "Datum, Preise"], [3, ""]] },
+  { n: 2, lane: "programm", col: 1, t: "Tickets anlegen", what: "Die Vorstellung bei Eventim anlegen: Kategorien, Preise, Verkaufsstart.", result: "Der Ticket-Link", help: [], time: "etwa 20 Minuten", to: [[4, "Ticket-Link"]] },
+  { n: 3, lane: "team", col: 1, t: "Plakat gestalten", what: "Plakat nach der Vorlage: Logo, Titel, Datum, Uhrzeit, Adresse, #ObjektifSahne, QR-Code zur Terminseite.", result: "Plakat als Bild und als Druckdatei", help: [], time: "1–3 Stunden", to: [[4, "Plakat"]] },
+  { n: 4, lane: "webseite", col: 1, t: "Termin online stellen", what: "Termin eintragen, Seiten und Bilder erzeugen, hochladen, einmal einen Link in WhatsApp testen.", result: "Terminseite, Bild für Chats, Hochformat-Bild für Status und Storys", help: [], time: "etwa 15 Minuten", to: [[5, "Terminseite, Bilder"]] },
+  { n: 5, lane: "social", col: 2, t: "Kampagne starten", what: "Ankündigung als Beitrag und Story, Facebook-Veranstaltung, E-Mail an Partner, Pressemitteilung. Alle Texte stehen im Kampagnen-Plan.", result: "Der Termin ist öffentlich", help: [], time: "etwa 1 Stunde", to: [[6, "Fertige Texte"]] },
+  { n: 6, lane: "publikum", col: 3, t: "Freunde einladen", what: "Mit dem Teilen-Knopf oder den fertigen Texten in Chats, Status und Storys einladen. Das Ensemble macht mit.", result: "Persönliche Einladungen", help: ["team", "social"], time: "2 Minuten pro Person", to: [[7, "Gäste"]] },
+  { n: 7, lane: "team", col: 4, t: "Vorstellung mit Ansage", what: "Vor Beginn auf #ObjektifSahne hinweisen. Fotos und kurze Clips für die Story machen, nur von Gästen, die einverstanden sind.", result: "Fotos, Clips, erste Beiträge des Publikums", help: ["social"], time: "–", to: [[8, "Fotos"]] },
+  { n: 8, lane: "social", col: 5, t: "Danke sagen, Stimmen sammeln", what: "Danke-Beitrag mit Fotos posten und um Stimmen bitten. Einsendungen lesen und Einverständnis prüfen.", result: "Freigegebene Stimmen", help: [], time: "30 Minuten pro Woche", to: [[9, "Stimmen"], [10, "Zahlen"]] },
+  { n: 9, lane: "webseite", col: 5, t: "Stimmen veröffentlichen", what: "Freigegebene Stimmen eintragen. Sie erscheinen beim Stück, beim Termin und auf der Startseite.", result: "Stimmen auf der Seite", help: [], time: "5 Minuten", to: [] },
+  { n: 10, lane: "vorstand", col: 6, t: "Auswerten", what: "Verkaufte Karten und Reichweite ansehen: Was hat Leute gebracht, was nicht? Zwei, drei Lehren für den nächsten Termin festhalten.", result: "Lehren für den nächsten Termin. Danach geht es wieder bei Schritt 1 los.", help: ["social"], time: "30 Minuten", to: [] }
+];
+const $ = (s) => document.querySelector(s);
+const role = (id) => ROLES.find((r) => r.id === id);
+const badge = (id) => `<span class="role" style="--c:var(--${id})">${role(id).name}</span>`;
+let current = 1;
+
+$("#roles").innerHTML = ROLES.map((r) => `<tr><th scope="row">${badge(r.id)}</th><td>${r.job}</td><td class="now">${r.who}</td></tr>`).join("");
+
+/* the diagram: lane labels, column heads, cells, then steps on top and arrows behind them */
+const swim = $("#swim");
+swim.innerHTML = `<div></div>${COLS.map((c) => `<div class="colhead">${c}</div>`).join("")}` +
+  ROLES.map((r, row) => `<div class="lane" style="--c:var(--${r.id});grid-row:${row + 2}">${r.name}</div>` +
+    COLS.map((_, col) => {
+      const s = STEPS.find((x) => x.lane === r.id && x.col === col);
+      return `<div class="cell" style="grid-row:${row + 2};grid-column:${col + 2};background:color-mix(in srgb, var(--${r.id}) 4%, #fff)">${s ? `<button class="step" type="button" data-n="${s.n}" style="--c:var(--${s.lane})"><span>${s.n}</span>${s.t}</button>` : ""}</div>`;
+    }).join("")).join("") +
+  `<svg class="arrows" aria-hidden="true"><defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#242322" stroke="none"/></marker></defs><g id="paths"></g></svg>`;
+
+function drawArrows() {
+  const box = swim.getBoundingClientRect();
+  if (!box.width) return;
+  const r = (n) => {
+    const b = swim.querySelector(`[data-n="${n}"]`).getBoundingClientRect();
+    return { l: b.left - box.left, r: b.right - box.left, t: b.top - box.top, b: b.bottom - box.top, cx: b.left - box.left + b.width / 2, cy: b.top - box.top + b.height / 2 };
+  };
+  let out = "";
+  for (const s of STEPS) for (const [to, label] of s.to) {
+    const a = r(s.n), b = r(to);
+    let d, lx, ly;
+    if (Math.abs(a.cx - b.cx) < 4) {
+      const down = b.cy > a.cy;
+      d = `M${a.cx} ${down ? a.b : a.t} V${down ? b.t : b.b}`;
+      lx = a.cx + 8; ly = (a.cy + b.cy) / 2;
+    } else {
+      const mx = (a.r + b.l) / 2;
+      d = `M${a.r} ${a.cy} H${mx} V${b.cy} H${b.l - 1}`;
+      lx = mx + 6; ly = a.cy === b.cy ? a.cy - 8 : (a.cy + b.cy) / 2;
+    }
+    out += `<path d="${d}" marker-end="url(#head)"/>${label ? `<text x="${lx}" y="${ly}" dominant-baseline="middle">${label}</text>` : ""}`;
+  }
+  $("#paths").innerHTML = out;
+}
+new ResizeObserver(drawArrows).observe(swim);
+
+function show(n) {
+  current = n;
+  const s = STEPS.find((x) => x.n === n);
+  swim.querySelectorAll(".step").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.n) === n));
+  const next = s.to.map(([to, label]) => { const t = STEPS.find((x) => x.n === to); return `${badge(t.lane)}: ${to}. ${t.t}${label ? ` (bekommt: ${label})` : ""}`; }).join("<br>");
+  $("#detail").innerHTML = `<h3 style="font-size:1.25rem">Schritt ${n}: ${s.t}</h3><dl>
+    <dt>Wann</dt><dd>${COLS[s.col]}</dd>
+    <dt>Verantwortlich</dt><dd>${badge(s.lane)}${s.help.length ? ` <span class="note">hilft mit:</span> ${s.help.map(badge).join(" ")}` : ""}</dd>
+    <dt>Was ist zu tun</dt><dd>${s.what}</dd>
+    <dt>Ergebnis</dt><dd>${s.result}</dd>
+    <dt>Danach</dt><dd>${next || "Zurück zu Schritt 1 beim nächsten Termin."}</dd>
+    <dt>Aufwand</dt><dd>${s.time}</dd></dl>
+    <div class="nav"><button class="btn line small" type="button" data-go="-1"${n === 1 ? " disabled" : ""}>Vorheriger Schritt</button><button class="btn small" type="button" data-go="1"${n === STEPS.length ? " disabled" : ""}>Nächster Schritt</button></div>`;
+}
+swim.onclick = (ev) => { const b = ev.target.closest(".step"); if (b) show(Number(b.dataset.n)); };
+$("#detail").onclick = (ev) => { const b = ev.target.closest("[data-go]"); if (b) show(current + Number(b.dataset.go)); };
+
+$("#timeline").innerHTML = STEPS.map((s) => `<li style="--c:var(--${s.lane})"><div class="dot"><span>${s.n}</span></div>
+  <details><summary><small>${COLS[s.col]}</small><b>${s.t}</b>${badge(s.lane)}</summary>
+  <div class="info"><p>${s.what}</p><p><b>Ergebnis:</b> ${s.result}</p>
+  ${s.to.length ? `<p class="handoff">→ ${s.to.map(([to, label]) => { const t = STEPS.find((x) => x.n === to); return `${role(t.lane).name}${label ? `: ${label}` : ""}`; }).join(", ")}</p>` : ""}</div></details></li>`).join("");
+
+show(1);
+</script>
+</body>
+</html>

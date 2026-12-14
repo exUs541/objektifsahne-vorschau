@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Was noch zu tun ist | Pläne</title>
+<link rel="stylesheet" href="plaene.css">
+<style>
+  .overall { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; max-width: 520px; font-weight: 700; }
+  .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .stages { grid-template-columns: 1fr; } }
+  .stage { border-top: 6px solid var(--ink); background: var(--mist); padding: 16px; display: grid; gap: 14px; }
+  .stage:nth-child(1) { border-top-color: var(--red); }
+  .stage > header { display: grid; gap: 6px; }
+  .stage h3 { display: flex; gap: 10px; align-items: center; font-size: 1.2rem; }
+  .stage h3 i { font-style: normal; width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: .95rem; }
+  .stage:nth-child(1) h3 i { background: var(--red); }
+  .stage .goal { font-size: .95rem; }
+  .stage .count { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; font-size: .85rem; font-weight: 700; }
+  .tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .task { display: flex; gap: 10px; align-items: flex-start; background: #fff; border-radius: 6px; padding: 10px 12px; }
+  .task input { margin-top: 3px; }
+  .task details { flex: 1; min-width: 0; }
+  .task summary { cursor: pointer; list-style: none; display: grid; gap: 4px; }
+  .task summary::-webkit-details-marker { display: none; }
+  .task summary b { font-weight: 700; }
+  .task summary b::after { content: " ▾"; color: var(--muted); font-size: .8em; }
+  .task details[open] summary b::after { content: " ▴"; }
+  .task .info { display: grid; gap: 8px; padding-top: 10px; font-size: .94rem; }
+  .task .info strong { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .task .line { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+  .important { font-size: .78rem; font-weight: 800; color: var(--red-deep); }
+  .task.done summary b { text-decoration: line-through; color: var(--muted); }
+  .task.done { opacity: .7; }
+  .empty { font-size: .92rem; color: var(--muted); padding: 4px 2px; }
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>Pläne zur neuen Webseite</b>
+  <a href="index.html">Übersicht</a><a href="baustellen.html" aria-current="page">Was noch zu tun ist</a><a href="ablauf.html">Wer macht was</a><a href="kampagne.html">Kampagne</a></div></nav>
+<main class="wrap">
+  <header class="head">
+    <h1>Was noch zu tun ist</h1>
+    <p class="lead">Alle offenen Aufgaben in drei Etappen. Etappe 1 muss erledigt sein, bevor die neue Seite online geht.</p>
+    <p class="how">Jede Zeile ist eine Aufgabe. Antippen zeigt, warum sie nötig ist und was genau zu tun ist. Häkchen werden nur in diesem Browser gespeichert.</p>
+    <div class="overall"><span id="overall"></span><div class="progress"><span id="overallBar"></span></div></div>
+    <nav class="toc"><a href="#fahrplan">Fahrplan</a><a href="#einheitlich">Einheitlich machen</a></nav>
+  </header>
+
+  <section class="block" id="fahrplan">
+    <header><h2>Fahrplan</h2></header>
+    <div class="bar">
+      <label class="inline">Aufgaben von <select id="who"></select></label>
+      <label class="check"><input type="checkbox" id="hideDone"> Erledigte ausblenden</label>
+      <button class="btn line small" type="button" id="copy">Offene Aufgaben kopieren</button>
+      <span class="note" id="copied" role="status"></span>
+    </div>
+    <div class="stages" id="stages"></div>
+  </section>
+
+  <section class="block" id="einheitlich">
+    <header>
+      <h2>Einheitlich machen</h2>
+      <p class="lead">Was heute unterschiedlich geschrieben wird, und ein Vorschlag, wie es überall gleich sein könnte. Beschließt der Vorstand in Etappe 1.</p>
+    </header>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Thema</th><th scope="col">Heute im Umlauf</th><th scope="col">Vorschlag</th></tr></thead>
+      <tbody id="rules"></tbody>
+    </table></div>
+  </section>
+</main>
+<footer class="wrap">Stand: Dezember 2026.</footer>
+
+<script>
+const ROLES = { vorstand: "Vorstand", programm: "Programm & Tickets", webseite: "Webseite", social: "Social Media", team: "Ensemble & Team" };
+const STAGES = [
+  { id: 1, name: "Vor dem Start", goal: "Die neue Seite kann rechtlich sicher und vollständig online gehen." },
+  { id: 2, name: "In den ersten Wochen", goal: "Was erst mit der Seite im Netz geht, funktioniert, und alles sieht überall gleich aus." },
+  { id: 3, name: "Dauerhaft", goal: "Die Seite bleibt aktuell, und jede Vorstellung wird beworben." }
+];
+/* key: stays the same when the wording changes, so ticks are kept. */
+const TASKS = [
+  { key: "datenschutz", stage: 1, who: "vorstand", important: true, title: "Datenschutzerklärung für die neue Seite neu schreiben",
+    why: "Der übernommene Text beschreibt die alte WordPress-Seite mit ihren Erweiterungen und eingebetteten Diensten.",
+    how: "Mit einem Generator oder einer Fachperson neu erstellen. Darin: Hosting, E-Mail, Links zu Eventim, Google Maps und den Netzwerken, Publikumsstimmen. Keine Cookies, keine fremden Skripte." },
+  { key: "impressum", stage: 1, who: "vorstand", important: true, title: "Impressum bestätigen",
+    why: "Das Impressum wurde von der alten Seite übernommen. Der Verweis auf die eingestellte EU-Streitschlichtung ist schon entfernt.",
+    how: "Vertretungsberechtigte, Vereinsregister, Anschrift und Kontakt prüfen." },
+  { key: "presse", stage: 1, who: "vorstand", important: true, title: "Rechte an den Zeitungsartikeln klären",
+    why: "Die 39 eingescannten Artikel gehören meist den Verlagen.",
+    how: "Erlaubnis einholen oder die Scans durch Überschrift, Datum und Link zum Artikel ersetzen." },
+  { key: "bildrechte", stage: 1, who: "vorstand", title: "Bildrechte für Fotos und Plakate festhalten",
+    why: "Die Fotos stammen von verschiedenen Personen und zeigen erkennbare Menschen.",
+    how: "Für jedes Bild notieren, wer es gemacht hat und ob die Gezeigten einverstanden sind. Bildnachweise ergänzen." },
+  { key: "namen", stage: 1, who: "vorstand", important: true, title: "Schreibweisen beschließen",
+    why: "Name, Adresse, Telefon und Preise stehen heute an verschiedenen Stellen unterschiedlich.",
+    how: "Die Vorschläge in der Tabelle „Einheitlich machen“ unten durchgehen und beschließen." },
+  { key: "tuerkisch", stage: 1, who: "team", important: true, title: "Türkische Texte gegenlesen lassen",
+    why: "Viele türkische Texte der Seite und der Kampagne sind neu formuliert.",
+    how: "Eine Person mit Türkisch als Muttersprache liest alle türkischen Seiten und die Kampagnentexte." },
+  { key: "preise", stage: 1, who: "vorstand", important: true, title: "Preise online und vor Ort festlegen",
+    why: "Online kostet eine Karte für eigene Stücke 16,52 €, vielleicht bald 17 €. Vor Ort kostet sie 15 €. Die Seite zeigt beides.",
+    how: "Endgültige Preise beschließen. Auf der Seite ist eine Änderung nur eine Zahl in der Termin-Datei (price für online, atVenue für vor Ort)." },
+  { key: "festival", stage: 1, who: "programm", title: "Festival 2026 mit dem echten Programm abgleichen",
+    why: "Ein Teil der Angaben stammt aus Ankündigungen vor dem Festival.",
+    how: "Programm, Gäste und Fotos prüfen und korrigieren." },
+  { key: "mitglied", stage: 1, who: "vorstand", title: "Beitrag und Ablauf der Mitgliedschaft festlegen",
+    why: "Auf der alten Seite fehlten Beitrag und Ablauf, deshalb fehlen sie auch auf der neuen.",
+    how: "Beitrag, Ablauf und gegebenenfalls ein Antragsformular festlegen." },
+  { key: "kontakte", stage: 1, who: "vorstand", title: "Festlegen, welche Kontakte öffentlich sind",
+    why: "Private Nummern und Adressen des Vorstands wurden bewusst nicht übernommen.",
+    how: "Entscheiden, welche Nummern und Adressen auf die Seite gehören." },
+  { key: "pflege", stage: 1, who: "vorstand", important: true, title: "Festlegen, wer Termine einträgt und wie",
+    why: "Neue Termine werden in eine Datei eingetragen und mit zwei Befehlen erzeugt. Das braucht jemanden, der sich das zutraut.",
+    how: "Eine Person einarbeiten, oder ein einfaches Eingabeformular für Termine einrichten lassen." },
+  { key: "domain", stage: 1, who: "webseite", important: true, title: "Zugang zur Domain klären und Hosting wählen",
+    why: "objektifsahne.de zeigt noch die alte WordPress-Seite.",
+    how: "Klären, wer die Domain verwaltet. Ein einfaches Hosting für statische Seiten wählen und den Umzug planen." },
+  { key: "weiterleitung", stage: 1, who: "webseite", title: "Alte Adressen auf die neuen Seiten umleiten",
+    why: "Links auf alte Unterseiten in Google und in alten Beiträgen sollen nicht ins Leere führen.",
+    how: "Alte Adressen auflisten und beim Hosting auf die passenden neuen Seiten umleiten." },
+
+  { key: "vorschau", stage: 2, who: "webseite", important: true, title: "Link-Vorschau mit Bild testen",
+    why: "WhatsApp und Facebook holen Bild und Titel vom echten Server. Bis zum Umzug kommt dort „Seite nicht gefunden“, deshalb fehlt das Bild heute.",
+    how: "Direkt nach dem Umzug einen Termin-Link in WhatsApp teilen und mit dem Sharing Debugger von Facebook prüfen." },
+  { key: "handy", stage: 2, who: "social", important: true, title: "Teilen auf Android und iPhone testen",
+    why: "Status, Storys, Instagram und TikTok laufen über das Teilen-Menü des Handys.",
+    how: "Auf beiden Handys jede Kachel im Teilen-Fenster einmal ausprobieren." },
+  { key: "profile", stage: 2, who: "social", title: "Profile auf Instagram, Facebook und X angleichen",
+    why: "Die drei Profile haben unterschiedliche Namen und Beschreibungen.",
+    how: "Nach der Tabelle „Einheitlich machen“: gleicher Name, gleiches Bild, gleicher Kurztext, Link zur Programmseite." },
+  { key: "hashtag", stage: 2, who: "social", title: "#ObjektifSahne prüfen und überall einsetzen",
+    why: "Der Hashtag verbindet Beiträge des Publikums mit den Stimmen auf der Seite.",
+    how: "Auf Instagram prüfen, ob er schon anders benutzt wird, dann in Profile, Plakate und Ansagen aufnehmen." },
+  { key: "google", stage: 2, who: "social", title: "Google-Profil übernehmen und Seite bei Google anmelden",
+    why: "Viele finden ein Theater über Google Maps und die Google-Suche.",
+    how: "Unternehmensprofil übernehmen und pflegen. Die Seite in der Google Search Console anmelden." },
+  { key: "plakat", stage: 2, who: "team", title: "Plakat-Vorlage mit festen Bausteinen anlegen",
+    why: "Plakate sind heute jedes Mal anders aufgebaut.",
+    how: "Vorlage mit Logo, Titel, Datum, Uhrzeit, Adresse, Hashtag und QR-Code zur Terminseite." },
+  { key: "plakat-datum", stage: 2, who: "team", title: "Plakate ohne Datum für die Stückseiten bereitstellen",
+    why: "Das Plakat von „Kabare Nostalji“ zeigt den 01.11.2026 und erscheint auch, wenn man das Stück teilt.",
+    how: "Für jedes Stück eine Fassung ohne Datum." },
+  { key: "formular", stage: 2, who: "webseite", title: "Optional: Formulare ohne E-Mail-Programm",
+    why: "Mitmachen und Publikumsstimmen öffnen das E-Mail-Programm. Wer keins eingerichtet hat, kommt nicht weiter.",
+    how: "Bei Bedarf einen datenschutzfreundlichen Formulardienst einbinden und die Datenschutzerklärung ergänzen." },
+  { key: "messenger", stage: 2, who: "webseite", title: "Optional: Messenger am Computer",
+    why: "Messenger gibt es im Teilen-Fenster heute nur am Handy.",
+    how: "Bei Bedarf eine App-Kennung bei Meta anlegen." },
+
+  { key: "termine", stage: 3, who: "programm", important: true, title: "Jeden Termin vier Wochen vorher eintragen",
+    why: "Die Kampagne beginnt drei Wochen vorher und braucht dafür die Terminseite.",
+    how: "Termin, Ticket-Link und Plakat an die Person für die Webseite geben. Ablauf: siehe „Wer macht was“." },
+  { key: "kampagne", stage: 3, who: "social", title: "Zu jeder Vorstellung die Kampagne fahren",
+    why: "Regelmäßige, persönliche Einladungen bringen mehr Menschen als eine einzelne Ankündigung.",
+    how: "Texte und Zeitplan stehen im Kampagnen-Plan." },
+  { key: "stimmen", stage: 3, who: "social", title: "Publikumsstimmen wöchentlich sichten und freigeben",
+    why: "Nur freigegebene Stimmen erscheinen, und zu jeder braucht es ein Einverständnis.",
+    how: "Eingänge lesen, Einverständnis ablegen, Stimme an die Person für die Webseite geben." },
+  { key: "auswertung", stage: 3, who: "vorstand", title: "Nach jeder Vorstellung kurz auswerten",
+    why: "So lernt das Team, was Publikum bringt.",
+    how: "Verkaufte Karten und Reichweite der Beiträge ansehen, zwei, drei Lehren festhalten." }
+];
+const RULES = [
+  ["Name des Hauses", "Objektif Kültür Merkezi, Objektif Sahne, Objektif Theaterhaus", "Objektif Kültür Merkezi, überall nach außen"],
+  ["Name des Ensembles", "Objektif Sahne", "Objektif Sahne, nur für das Ensemble und im Hashtag"],
+  ["Name des Vereins", "Objektif Kunst-, Kultur- und Theaterhaus e.V. (Impressum), Objektif Theaterhaus e. V. (Eventim)", "Der volle Vereinsname, nur in Impressum, Verträgen und bei Eventim"],
+  ["Festival", "Objektif Tiyatro Festivali, Objektif Theater Festivali", "Objektif Tiyatro Festivali Nürnberg, in beiden Sprachen gleich"],
+  ["Adresse", "Sulzbacher Str. 80 und Sulzbacher Straße 80", "Sulzbacher Straße 80, 90489 Nürnberg. „Str.“ nur, wo der Platz fehlt"],
+  ["Telefon", "Drei Nummern auf den Plakaten", "Eine Nummer für Kartenfragen, auf allen Plakaten gleich"],
+  ["Uhrzeit", "18.00 und 18:00", "18:00 Uhr auf Deutsch, saat 18:00 auf Türkisch"],
+  ["Preise", "Online bei Eventim 16,52 €, vor Ort 15 €, nicht überall beide genannt", "Immer beide Preise nennen: online (Endpreis mit Gebühren) und vor Ort. Auf Seite, Plakat und in Beiträgen gleich"],
+  ["Profile", "@objektifsahneofficial (Instagram), objektifkulturmerkezinurnberg (Facebook), @objektifsahne (X)", "Gleicher Anzeigename, gleiches Profilbild, gleicher Kurztext, Link zur Programmseite"],
+  ["Hashtag", "Keiner", "#ObjektifSahne auf Plakaten, in Beiträgen und in der Ansage"],
+  ["Plakate", "Jedes Plakat anders aufgebaut", "Feste Bausteine: Logo, Titel, Datum, Uhrzeit, Adresse, Hashtag, QR-Code"]
+];
+
+const KEY = "okm-baustellen";
+const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+const state = { who: "", hideDone: false };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const role = (id) => `<span class="role" style="--c:var(--${id})">${ROLES[id]}</span>`;
+
+$("#who").innerHTML = `<option value="">allen</option>` + Object.entries(ROLES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+$("#who").onchange = (ev) => { state.who = ev.target.value; render(); };
+$("#hideDone").onchange = (ev) => { state.hideDone = ev.target.checked; render(); };
+$("#rules").innerHTML = RULES.map(([topic, now, next]) => `<tr><th scope="row">${esc(topic)}</th><td class="now">${esc(now)}</td><td class="new">${esc(next)}</td></tr>`).join("");
+
+function render() {
+  const open = new Set([...document.querySelectorAll(".task details[open]")].map((d) => d.dataset.key));
+  $("#stages").innerHTML = STAGES.map((st) => {
+    const all = TASKS.filter((t) => t.stage === st.id && (!state.who || t.who === state.who));
+    const n = all.filter((t) => done.has(t.key)).length;
+    const shown = all.filter((t) => !(state.hideDone && done.has(t.key))).sort((a, b) => (b.important || 0) - (a.important || 0));
+    return `<article class="stage">
+      <header><h3><i>${st.id}</i>${st.name}</h3><p class="goal">${st.goal}</p>
+        <div class="count"><div class="progress"><span style="width:${all.length ? (100 * n) / all.length : 0}%"></span></div>${n} von ${all.length}</div></header>
+      <ul class="tasks">${shown.map((t) => `
+        <li class="task${done.has(t.key) ? " done" : ""}">
+          <input type="checkbox" data-key="${t.key}" aria-label="${esc(t.title)} erledigt"${done.has(t.key) ? " checked" : ""}>
+          <details data-key="${t.key}"${open.has(t.key) ? " open" : ""}><summary><b>${esc(t.title)}</b>
+            <span class="line">${role(t.who)}${t.important ? `<span class="important">● wichtig</span>` : ""}</span></summary>
+            <div class="info"><p><strong>Warum</strong>${esc(t.why)}</p><p><strong>So geht's</strong>${esc(t.how)}</p></div></details>
+        </li>`).join("") || `<li class="empty">Keine Aufgaben${state.who ? " für diese Rolle" : ""}.</li>`}</ul>
+    </article>`;
+  }).join("");
+  const n = TASKS.filter((t) => done.has(t.key)).length;
+  $("#overall").textContent = `${n} von ${TASKS.length} Aufgaben erledigt`;
+  $("#overallBar").style.width = `${(100 * n) / TASKS.length}%`;
+}
+$("#stages").onchange = (ev) => {
+  const key = ev.target.dataset.key;
+  if (!key) return;
+  ev.target.checked ? done.add(key) : done.delete(key);
+  localStorage.setItem(KEY, JSON.stringify([...done]));
+  render();
+};
+$("#copy").onclick = async () => {
+  const text = STAGES.map((st) => `${st.id}. ${st.name}\n` + TASKS.filter((t) => t.stage === st.id && !done.has(t.key) && (!state.who || t.who === state.who))
+    .map((t) => `☐ ${t.title} (${ROLES[t.who]})`).join("\n")).join("\n\n");
+  await navigator.clipboard.writeText(text);
+  $("#copied").textContent = "Kopiert";
+};
+render();
+</script>
+</body>
+</html>

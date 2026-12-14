@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kampagne | Pläne</title>
+<link rel="stylesheet" href="plaene.css">
+<style>
+  .steps3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; counter-reset: k; }
+  @media (max-width: 760px) { .steps3 { grid-template-columns: 1fr; } }
+  .steps3 li { counter-increment: k; display: flex; gap: 12px; align-items: center; background: var(--mist); padding: 12px 14px; border-radius: 8px; font-weight: 600; }
+  .steps3 li::before { content: counter(k); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+  .pick button { text-align: left; font: inherit; border: 2px solid var(--line); border-left: 6px solid var(--c); border-radius: 8px; background: #fff; padding: 12px 14px; cursor: pointer; display: grid; gap: 4px; }
+  .pick button small { color: var(--muted); }
+  .pick button[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, #fff); box-shadow: inset 0 0 0 1px var(--c); }
+  .settings { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+  .settings select { min-width: 0; width: 100%; }
+  .settings label { min-width: 0; flex: 1 1 260px; }
+  .strip { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 3px solid var(--ink); margin-top: 6px; }
+  .strip div { padding: 8px 6px 0; font-size: .82rem; display: grid; gap: 2px; justify-items: start; position: relative; }
+  .strip div::before { content: ""; position: absolute; top: -9px; left: 6px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--line); }
+  .strip div.has::before { background: var(--c); border-color: var(--c); }
+  .strip div.today::before { box-shadow: 0 0 0 4px rgb(212 25 32 / .25); }
+  .strip b { font-size: .86rem; }
+  @media (max-width: 640px) { .strip { display: none; } }
+  .plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .plan > li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; }
+  @media (max-width: 640px) { .plan > li { grid-template-columns: 1fr; gap: 6px; } }
+  .when { display: grid; gap: 2px; align-content: start; padding-top: 14px; }
+  .when b { font-size: 1.15rem; }
+  .when small { color: var(--muted); }
+  .due { justify-self: start; font-size: .78rem; font-weight: 700; padding: 1px 8px; border-radius: 3px; background: var(--line); }
+  .due.now { background: var(--red); color: #fff; }
+  .due.soon { background: #eda51f; }
+  .post { border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 6px; padding: 14px 16px; display: grid; gap: 10px; }
+  .post.done { opacity: .6; }
+  .post h3 { font-size: 1.05rem; }
+  .post pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .96rem; background: var(--mist); padding: 12px 14px; border-radius: 6px; }
+  .post .row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .ok { color: var(--green); font-weight: 700; font-size: .9rem; }
+  .calendar td { font-size: .88rem; }
+  .calendar td ul { margin: 0; padding-left: 1.1em; }
+  .calendar thead th small { display: block; text-transform: none; letter-spacing: 0; font-weight: 600; }
+  .prompt { padding: 24px; border: 2px dashed var(--line); border-radius: 8px; color: var(--muted); font-weight: 600; text-align: center; }
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>Pläne zur neuen Webseite</b>
+  <a href="index.html">Übersicht</a><a href="baustellen.html">Was noch zu tun ist</a><a href="ablauf.html">Wer macht was</a><a href="kampagne.html" aria-current="page">Kampagne</a></div></nav>
+<main class="wrap">
+  <header class="head">
+    <h1>Kampagne: gemeinsam einladen</h1>
+    <p class="lead">Jede Vorstellung wird drei Wochen lang beworben, und alle machen mit. Hier findet jede Person ihre fertigen Texte, mit Datum, auf Deutsch und Türkisch.</p>
+    <ol class="steps3"><li>Wähle, wer du bist</li><li>Wähle die Vorstellung</li><li>Text kopieren, posten, abhaken</li></ol>
+    <nav class="toc"><a href="#meine">Meine Beiträge</a><a href="#ueberblick">Überblick für alle</a><a href="#jederzeit">Ohne Termin</a></nav>
+  </header>
+
+  <section class="block" id="meine">
+    <header><h2>1. Wer bist du?</h2></header>
+    <div class="pick" id="roles"></div>
+    <header><h2>2. Welche Vorstellung?</h2></header>
+    <div class="settings">
+      <label class="inline">Vorstellung <select id="show"></select></label>
+      <label class="inline">Sprache <span class="bar" id="langs"></span></label>
+    </div>
+    <div id="mine"></div>
+  </section>
+
+  <section class="block" id="ueberblick">
+    <header><h2>Überblick für alle Rollen</h2><p class="lead">Für die Person, die die Kampagne koordiniert: wer wann was postet.</p></header>
+    <div class="table-wrap"><table class="calendar" id="calendar"></table></div>
+  </section>
+
+  <section class="block" id="jederzeit">
+    <header><h2>Beiträge ohne Termin</h2><p class="lead">Für Wochen ohne Vorstellung: das Haus zeigen, Leute gewinnen, Stimmen sammeln.</p></header>
+    <ul class="plan" id="always"></ul>
+  </section>
+</main>
+<footer class="wrap">Die türkischen Texte bitte vor dem ersten Einsatz von einer Person mit Türkisch als Muttersprache gegenlesen lassen. Fotos und Videos nur mit Einverständnis der Gezeigten. Häkchen werden nur in diesem Browser gespeichert.</footer>
+
+<script src="../data/events.js"></script>
+<script src="../data/voices.js"></script>
+<script src="../assets/share-text.js"></script>
+<script>
+const SITE = "https://objektifsahne.de";
+const ROLES = {
+  theater: { name: "Theater-Account", c: "#d41920" },
+  team: { name: "Ensemble & Team", c: "#1f7a4d" },
+  fans: { name: "Freunde & Fans", c: "#6b21a8" },
+  partner: { name: "Vereine & Partner", c: "#1f5fa8" },
+  presse: { name: "Presse", c: "#5d5c5f" }
+};
+/* day: days before the show (negative = after). only: "own" (own production) or "guest". */
+const PHASES = [
+  { day: 21, name: "Ankündigung" },
+  { day: 14, name: "Hinter den Kulissen" },
+  { day: 7, name: "Countdown" },
+  { day: 2, name: "Persönliche Einladung" },
+  { day: 0, name: "Am Tag der Vorstellung" },
+  { day: -1, name: "Danke und Stimmen" }
+];
+const POSTS = [
+  { day: 21, role: "theater", ch: "Instagram- und Facebook-Beitrag", img: "plakat",
+    de: "Neuer Termin! 🎭\n{titel}\n📅 {wann}\n📍 Objektif Kültür Merkezi, Sulzbacher Str. 80, Nürnberg\n🎟 Karten {preis}: Link in der Bio\n\n{beschreibung}\n\n{hashtag} #Nürnberg #Theater",
+    tr: "Yeni tarih! 🎭\n{titel}\n📅 {wann}\n📍 Objektif Kültür Merkezi, Sulzbacher Str. 80, Nürnberg\n🎟 Biletler {preis}: bağlantı profilimizde\n\n{beschreibung}\n\n{hashtag} #Nürnberg #Tiyatro" },
+  { day: 21, role: "theater", ch: "Story mit Link-Sticker", img: "story",
+    de: "Neu im Programm: {titel}, {wann}.\nLink-Sticker: {link}\nSticker-Beschriftung: Karten & Infos",
+    tr: "Programda yeni: {titel}, {wann}.\nBağlantı çıkartması: {link}\nÇıkartma yazısı: Bilet ve bilgi" },
+  { day: 21, role: "theater", ch: "Facebook-Veranstaltung", img: "plakat",
+    de: "Name: {titel}\nOrt: Objektif Kültür Merkezi, Sulzbacher Str. 80, 90489 Nürnberg\nBeginn: {wann}\nTickets: {tickets}\n\n{beschreibung}\n\nKarten {preis}. Alle Infos: {link}",
+    tr: "Ad: {titel}\nYer: Objektif Kültür Merkezi, Sulzbacher Str. 80, 90489 Nürnberg\nBaşlangıç: {wann}\nBiletler: {tickets}\n\n{beschreibung}\n\nBiletler {preis}. Tüm bilgiler: {link}" },
+  { day: 21, role: "team", ch: "WhatsApp-Status oder Story", img: "story", only: "own",
+    de: "Wir spielen wieder! 🎭 {titel}, {wann}. Ich freu mich auf euch! Karten: {link}",
+    tr: "Yeniden sahnedeyiz! 🎭 {titel}, {wann}. Sizi görmeyi dört gözle bekliyorum! Biletler: {link}" },
+  { day: 21, role: "team", ch: "WhatsApp-Status oder Story", img: "story", only: "guest",
+    de: "Nicht verpassen: {titel} im Objektif Kültür Merkezi, {wann}. Karten: {link}",
+    tr: "Kaçırmayın: {titel}, Objektif Kültür Merkezi'nde, {wann}. Biletler: {link}" },
+  { day: 21, role: "partner", ch: "E-Mail an Vereine und Partner",
+    de: "Betreff: Theaterabend im Objektif Kültür Merkezi: {titel}\n\nLiebe Freundinnen und Freunde,\n\ndas Objektif Kültür Merkezi in Nürnberg zeigt „{titel}“: {wann}. {beschreibung}\n\nWir freuen uns, wenn Sie den Termin an Ihre Mitglieder weitergeben. Wenn Sie als Gruppe kommen möchten, schreiben Sie uns gern an info@objektifsahne.de.\n\nKarten und Infos: {link}\n\nHerzliche Grüße\nIhr Objektif Kültür Merkezi",
+    tr: "Konu: Objektif Kültür Merkezi'nde tiyatro akşamı: {titel}\n\nSevgili dostlar,\n\nObjektif Kültür Merkezi, Nürnberg'de „{titel}“ gösterisini sunuyor: {wann}. {beschreibung}\n\nBu duyuruyu üyelerinizle paylaşırsanız çok seviniriz. Grup olarak gelmek isterseniz bize info@objektifsahne.de adresinden yazabilirsiniz.\n\nBilet ve bilgi: {link}\n\nSevgilerimizle\nObjektif Kültür Merkezi" },
+  { day: 21, role: "presse", ch: "Pressemitteilung an lokale Medien", img: "plakat",
+    de: "Objektif Kültür Merkezi zeigt „{titel}“\n\nNürnberg – Im Objektif Kültür Merkezi in der Sulzbacher Straße 80 ist „{titel}“ zu sehen: {wann}. {beschreibung}\n\nKarten {preis}. Infos: {link}\n\nDas Objektif Kültür Merkezi ist ein türkisch-deutsches Theaterhaus in Nürnberg mit eigenem Ensemble, Gastspielen und Kursen.\n\nPressekontakt: info@objektifsahne.de",
+    tr: "Objektif Kültür Merkezi „{titel}“ gösterisini sunuyor\n\nNürnberg – „{titel}“, Sulzbacher Straße 80'deki Objektif Kültür Merkezi'nde seyirciyle buluşuyor: {wann}. {beschreibung}\n\nBiletler {preis}: {link}\n\nObjektif Kültür Merkezi, Nürnberg'de kendi topluluğu, konuk oyunları ve kurslarıyla bir Türk-Alman tiyatro evidir.\n\nBasın iletişim: info@objektifsahne.de" },
+
+  { day: 14, role: "theater", ch: "Reel oder TikTok, 15–30 Sekunden hochkant", img: "video", only: "own", note: "Kurzer Ausschnitt aus der Probe, mit Untertiteln auf Deutsch und Türkisch.",
+    de: "Probe läuft! 👀 Noch zwei Wochen bis {titel}. Wer errät, was hier passiert? 😄\nKarten: Link in der Bio\n{hashtag} #Probe #Theater #Nürnberg",
+    tr: "Provalar sürüyor! 👀 {titel} için iki hafta kaldı. Burada ne olduğunu tahmin eden var mı? 😄\nBiletler: bağlantı profilimizde\n{hashtag} #Prova #Tiyatro #Nürnberg" },
+  { day: 14, role: "theater", ch: "Reel oder TikTok mit Video des Gastes", img: "video", only: "guest", note: "Video vom Gast, mit seiner Erlaubnis. Am besten als gemeinsamer Beitrag (Collab): dann sehen ihn auch die Fans des Gastes.",
+    de: "Vorfreude! 🎉 {titel} kommt nach Nürnberg: {wann}. Hier ein kleiner Vorgeschmack.\nKarten: Link in der Bio\n{hashtag} #Nürnberg #Bühne",
+    tr: "Heyecan başlıyor! 🎉 {titel} Nürnberg'e geliyor: {wann}. İşte küçük bir ön izleme.\nBiletler: bağlantı profilimizde\n{hashtag} #Nürnberg #Sahne" },
+  { day: 14, role: "team", ch: "Persönliche Story", img: "video", only: "own", note: "Ein Foto oder kurzes Video aus der Garderobe, ohne zu viel zu verraten.",
+    de: "Meine Rolle in {titel}? Verrate ich nicht 🤫 Kommt vorbei und findet es heraus: {wann}. {link}",
+    tr: "{titel} oyunundaki rolüm mü? Söylemem 🤫 Gelin, kendiniz görün: {wann}. {link}" },
+
+  { day: 7, role: "theater", ch: "Story mit Countdown-Sticker", img: "story",
+    de: "Noch 7 Tage! ⏳ {titel}, {wann}. Tippt auf den Countdown, dann erinnert euch Instagram.",
+    tr: "7 gün kaldı! ⏳ {titel}, {wann}. Geri sayıma dokunun, Instagram size hatırlatsın." },
+  { day: 7, role: "fans", ch: "Facebook-Beitrag oder WhatsApp-Gruppe",
+    de: "Nächste Woche ist Theater angesagt: „{titel}“ im Objektif Kültür Merkezi, {wann}. Wer kommt mit? Dann holen wir die Karten zusammen: {link}",
+    tr: "Gelecek hafta tiyatro var: Objektif Kültür Merkezi'nde „{titel}“, {wann}. Kim geliyor? Biletleri birlikte alalım: {link}" },
+  { day: 7, role: "partner", ch: "Nachricht in Vereinsgruppen",
+    de: "Hallo zusammen! Tipp für nächste Woche: {titel} im Objektif Kültür Merkezi, {wann}. Infos und Karten: {link}",
+    tr: "Merhaba! Gelecek hafta için bir öneri: {titel}, Objektif Kültür Merkezi'nde, {wann}. Bilgi ve bilet: {link}" },
+
+  { day: 2, role: "fans", ch: "WhatsApp an Freunde und Familie", note: "Derselbe Text wie beim Teilen-Knopf auf der Terminseite.",
+    de: "{einladung}", tr: "{einladung}" },
+  { day: 2, role: "team", ch: "WhatsApp an Freunde und Familie", note: "Derselbe Text wie beim Teilen-Knopf auf der Terminseite.",
+    de: "{einladung}", tr: "{einladung}" },
+  { day: 2, role: "theater", ch: "Story mit Link-Sticker", img: "story",
+    de: "Übermorgen ist es so weit! 🎭 {titel}, {wann}.\nLink-Sticker: {link}",
+    tr: "Öbür gün sahnedeyiz! 🎭 {titel}, {wann}.\nBağlantı çıkartması: {link}" },
+
+  { day: 0, role: "theater", ch: "Story am Vormittag", img: "story",
+    de: "Heute Abend! 🎭 {titel} um {uhrzeit} Uhr. Wir sehen uns in der Sulzbacher Straße 80! 📍",
+    tr: "Bu akşam! 🎭 {titel}, saat {uhrzeit}. Sulzbacher Straße 80'de görüşmek üzere! 📍" },
+  { day: 0, role: "team", ch: "Ansage vor der Vorstellung", note: "Auf der Bühne oder über Lautsprecher, kurz vor Beginn.",
+    de: "Herzlich willkommen im Objektif Kültür Merkezi! Bitte schaltet eure Handys stumm. Nach der Vorstellung freuen wir uns über eure Fotos und Eindrücke mit dem Hashtag {hashtag}. Viel Spaß!",
+    tr: "Objektif Kültür Merkezi'ne hoş geldiniz! Lütfen telefonlarınızı sessize alın. Gösteriden sonra fotoğraflarınızı ve izlenimlerinizi {hashtag} etiketiyle paylaşırsanız çok seviniriz. İyi seyirler!" },
+  { day: 0, role: "theater", ch: "Stories während des Abends", img: "foto", note: "Nur Gäste zeigen, die einverstanden sind. Szenen aus der Vorstellung nur nach Absprache.",
+    de: "Gleich geht's los! 🎭 {hashtag}",
+    tr: "Birazdan başlıyoruz! 🎭 {hashtag}" },
+
+  { day: -1, role: "theater", ch: "Beitrag mit Fotos vom Abend", img: "foto",
+    de: "Danke, Nürnberg! ❤️ Was für ein Abend mit {titel}.\nWart ihr dabei? Schreibt uns, wie es euch gefallen hat: {stimmen}\nOder postet mit {hashtag}.",
+    tr: "Teşekkürler Nürnberg! ❤️ {titel} ile ne güzel bir geceydi.\nSiz de orada mıydınız? Nasıl bulduğunuzu bize yazın: {stimmen}\nYa da {hashtag} ile paylaşın." },
+  { day: -1, role: "fans", ch: "Eigener Beitrag nach dem Besuch", note: "Die eckige Klammer durch den eigenen Eindruck ersetzen. Bitte nur echte Erlebnisse.",
+    de: "Gestern waren wir im Objektif Kültür Merkezi bei „{titel}“. [Dein Eindruck in ein, zwei Sätzen] {hashtag}",
+    tr: "Dün Objektif Kültür Merkezi'nde „{titel}“ izledik. [Bir iki cümleyle kendi izleniminiz] {hashtag}" }
+];
+const ALWAYS = [
+  { role: "theater", ch: "Beitrag: das Haus vorstellen", img: "foto",
+    de: "Türkisch-deutsches Theater mitten in Nürnberg 🎭\nIm Objektif Kültür Merkezi in der Sulzbacher Straße 80 spielen unser eigenes Ensemble und Gäste aus Deutschland und der Türkei: Komödie, Kabarett, Stand-up und Erzähltheater.\nProgramm und Karten: {start}\n{hashtag} #Nürnberg #Theater",
+    tr: "Nürnberg'in ortasında Türk-Alman tiyatrosu 🎭\nSulzbacher Straße 80'deki Objektif Kültür Merkezi'nde kendi topluluğumuz ile Almanya'dan ve Türkiye'den konuklar sahneye çıkıyor: komedi, kabare, stand-up ve anlatı tiyatrosu.\nProgram ve biletler: {start}\n{hashtag} #Nürnberg #Tiyatro" },
+  { role: "theater", ch: "Beitrag: Leute zum Mitmachen finden", img: "foto",
+    de: "Lust auf Bühne? 🎭 Wir suchen Menschen, die spielen, nähen, bauen, filmen, fotografieren oder einfach mit anpacken.\nSchreib uns: {mitmachen}\n{hashtag}",
+    tr: "Sahneye çıkmak ister misin? 🎭 Oynamak, dikiş dikmek, dekor yapmak, film ya da fotoğraf çekmek veya sadece yardım etmek isteyenleri arıyoruz.\nBize yaz: {mitmachen}\n{hashtag}" },
+  { role: "theater", ch: "Story: um Publikumsstimmen bitten",
+    de: "Wie war euer letzter Abend bei uns? Erzählt es uns in ein paar Sätzen. Ausgewählte Stimmen erscheinen auf unserer Webseite: {stimmen}",
+    tr: "Bizdeki son akşamınız nasıldı? Birkaç cümleyle anlatın. Seçilen yorumlar web sitemizde yer alacak: {stimmen}" },
+  { role: "theater", ch: "Beitrag: Festival-Rückblick", img: "foto",
+    de: "So war das Objektif Tiyatro Festivali 2026 🎭 Elf Tage Theater, Musik, Gespräche und Workshops in Nürnberg. Danke an alle Gäste und an unser Publikum!\nFotos und Programm: {festival}\n{hashtag}",
+    tr: "Objektif Tiyatro Festivali 2026 böyle geçti 🎭 Nürnberg'de on bir gün boyunca tiyatro, müzik, söyleşiler ve atölyeler. Tüm konuklarımıza ve seyircimize teşekkürler!\nFotoğraflar ve program: {festival}\n{hashtag}" },
+  { role: "fans", ch: "Nachricht: Folgt dem Theater",
+    de: "Kennt ihr das Objektif Kültür Merkezi? Türkisch-deutsches Theater in Nürnberg. Folgt ihnen auf Instagram @objektifsahneofficial, dann verpasst ihr keinen Termin. Programm: {start}",
+    tr: "Objektif Kültür Merkezi'ni biliyor musunuz? Nürnberg'de Türk-Alman tiyatrosu. Instagram'da @objektifsahneofficial hesabını takip edin, hiçbir gösteriyi kaçırmayın. Program: {start}" },
+  { role: "theater", ch: "Kurzbeschreibung für alle Profile",
+    de: "Türkisch-deutsches Theater in Nürnberg 🎭 Sulzbacher Str. 80 · Programm und Karten: objektifsahne.de · {hashtag}",
+    tr: "Nürnberg'de Türk-Alman tiyatrosu 🎭 Sulzbacher Str. 80 · Program ve biletler: objektifsahne.de · {hashtag}" }
+];
+const ROLE_TEXT = {
+  theater: "Betreut Instagram und Facebook des Hauses",
+  team: "Ensemble, Technik, Helferinnen und Helfer",
+  fans: "Freunde, Familie, Stammpublikum",
+  partner: "Vereine, Gemeinden, Kooperationspartner",
+  presse: "Schreibt Zeitungen und Stadtmagazine an"
+};
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const shows = window.OKM_DATA.programme.filter((e) => e.status !== "cancelled");
+const saved = JSON.parse(localStorage.getItem("okm-kampagne") || "{}");
+const state = { role: saved.role || "", show: shows.some((s) => s.id === saved.show) ? saved.show : (shows[0] || {}).id, lang: saved.lang || "de" };
+const done = new Set(saved.done || []);
+const store = () => localStorage.setItem("okm-kampagne", JSON.stringify({ ...state, done: [...done] }));
+const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
+
+const money = (n) => `${new Intl.NumberFormat("de-DE", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n)} €`;
+function vars(lang, e) {
+  const page = (p) => `${SITE}/${lang}/${p}.html`;
+  const v = { hashtag: `#${window.OKM_VOICES.hashtag}`, stimmen: page("stimmen"), mitmachen: page("mitmachen"), festival: page("festival"), start: SITE };
+  if (!e) return v;
+  const d = new Date(`${e.start.slice(0, 10)}T12:00:00Z`);
+  const f = (loc, o) => new Intl.DateTimeFormat(loc, { timeZone: "UTC", ...o }).format(d);
+  const time = e.start.slice(11, 16);
+  return Object.assign(v, {
+    titel: e.title, uhrzeit: time, link: page(e.id), tickets: e.tickets || page(e.id),
+    beschreibung: (e.text && e.text[lang]) || "",
+    wann: lang === "de" ? `${f("de-DE", { weekday: "long", day: "numeric", month: "long" })}, ${time} Uhr`
+      : `${f("tr-TR", { day: "numeric", month: "long" })} ${f("tr-TR", { weekday: "long" })}, saat ${time}`,
+    preis: e.price == null ? "" : e.atVenue
+      ? (lang === "de" ? `online ${money(e.price)}, im Haus ${money(e.atVenue)}` : `online ${money(e.price)}, salonda ${money(e.atVenue)}`)
+      : lang === "de" ? `${e.priceFrom ? "ab " : ""}${money(e.price)}` : e.priceFrom ? `${money(e.price)}'dan başlayan fiyatlarla` : money(e.price),
+    einladung: window.OKM_SHARE(lang, { title: e.title, start: e.start }, page(e.id)).chat
+  });
+}
+const fill = (text, v) => text.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m)).replace(/ (Karten|Biletler) :/g, " $1:");
+
+const postsFor = (e) => POSTS.map((p, i) => ({ ...p, i })).filter((p) => !p.only || p.only === e.kind);
+const dateOf = (e, day) => { const d = new Date(`${e.start.slice(0, 10)}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - day); return d; };
+const iso = (d) => d.toISOString().slice(0, 10);
+const short = (d) => new Intl.DateTimeFormat("de-DE", { timeZone: "UTC", weekday: "short", day: "2-digit", month: "2-digit" }).format(d);
+const rel = (day) => (day > 0 ? `${day} Tage vorher` : day === 0 ? "am Tag" : `${-day} Tag danach`);
+function due(date) {
+  if (date < today) return `<span class="due">vorbei</span>`;
+  if (date === today) return `<span class="due now">heute</span>`;
+  const n = Math.round((new Date(date) - new Date(today)) / 864e5);
+  return `<span class="due${n <= 3 ? " soon" : ""}">in ${n} ${n === 1 ? "Tag" : "Tagen"}</span>`;
+}
+function files(p, e) {
+  const out = [];
+  if (e && p.img === "plakat" && e.image) out.push(`<a class="btn line small" href="../assets/img/${e.image}" download>Plakat laden</a>`);
+  if (e && p.img === "story") out.push(`<a class="btn line small" href="../assets/share/story/${e.id}.jpg" download>Hochformat-Bild laden</a>`);
+  if (p.img === "video") out.push(`<span class="note">Dazu: ein eigenes kurzes Video</span>`);
+  if (p.img === "foto") out.push(`<span class="note">Dazu: eigene Fotos</span>`);
+  return out.join("");
+}
+const postCard = (p, e, key) => `
+  <article class="post${key && done.has(key) ? " done" : ""}" style="--c:${ROLES[p.role].c}">
+    <h3>${esc(p.ch)}</h3>
+    ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+    <pre>${esc(fill(p[state.lang], vars(state.lang, e)))}</pre>
+    <div class="row"><button class="btn small" type="button" data-copy>Text kopieren</button>${files(p, e)}<span class="ok" role="status"></span>
+      ${key ? `<label class="check" style="margin-left:auto"><input type="checkbox" data-done="${key}"${done.has(key) ? " checked" : ""}> erledigt</label>` : ""}</div>
+  </article>`;
+
+function renderPick() {
+  $("#roles").innerHTML = Object.entries(ROLES).map(([k, r]) => `<button type="button" style="--c:${r.c}" data-role="${k}" aria-pressed="${state.role === k}"><b>${r.name}</b><small>${ROLE_TEXT[k]}</small></button>`).join("");
+  $("#show").innerHTML = shows.map((e) => `<option value="${e.id}"${e.id === state.show ? " selected" : ""}>${esc(e.title)}, ${e.start.slice(8, 10)}.${e.start.slice(5, 7)}.${e.start.slice(0, 4)}</option>`).join("");
+  $("#langs").innerHTML = [["de", "Deutsch"], ["tr", "Türkçe"]].map(([v, n]) => `<button class="chip" type="button" data-lang="${v}" aria-pressed="${state.lang === v}">${n}</button>`).join("");
+}
+
+function renderMine() {
+  const e = shows.find((s) => s.id === state.show);
+  if (!state.role) { $("#mine").innerHTML = `<p class="prompt">Wähle oben, wer du bist. Dann erscheinen hier deine Beiträge.</p>`; return; }
+  if (!e) { $("#mine").innerHTML = `<p class="prompt">Zurzeit ist keine Vorstellung angekündigt. Nutze die Beiträge ohne Termin weiter unten.</p>`; return; }
+  const r = ROLES[state.role];
+  const list = postsFor(e).filter((p) => p.role === state.role);
+  const strip = PHASES.map((ph) => {
+    const d = iso(dateOf(e, ph.day));
+    return `<div class="${list.some((p) => p.day === ph.day) ? "has" : ""}${d === today ? " today" : ""}" style="--c:${r.c}"><b>${ph.name}</b><span>${short(dateOf(e, ph.day))}</span></div>`;
+  }).join("");
+  $("#mine").innerHTML = `
+    <header style="display:grid;gap:6px;margin-top:10px"><h2>3. Deine Beiträge</h2>
+      <p class="lead"><b>${r.name}</b> · ${esc(e.title)}: ${list.length} ${list.length === 1 ? "Beitrag" : "Beiträge"}, ${list.filter((p) => done.has(`${e.id}:${p.i}`)).length} erledigt.</p></header>
+    <div class="strip">${strip}</div>
+    <ol class="plan">${list.map((p) => {
+      const d = dateOf(e, p.day);
+      return `<li><div class="when"><b>${short(d)}</b><small>${rel(p.day)}</small>${due(iso(d))}</div>${postCard(p, e, `${e.id}:${p.i}`)}</li>`;
+    }).join("") || `<li class="prompt">Für diese Rolle gibt es bei dieser Vorstellung nichts zu tun.</li>`}</ol>`;
+}
+
+function renderCalendar() {
+  const e = shows.find((s) => s.id === state.show);
+  if (!e) { $("#calendar").innerHTML = ""; return; }
+  const list = postsFor(e);
+  $("#calendar").innerHTML = `<thead><tr><th scope="col">Rolle</th>${PHASES.map((ph) => `<th scope="col">${ph.name}<small>${short(dateOf(e, ph.day))}</small></th>`).join("")}</tr></thead>
+    <tbody>${Object.entries(ROLES).map(([k, r]) => `<tr><th scope="row"><span class="role" style="--c:${r.c}">${r.name}</span></th>${PHASES.map((ph) => {
+      const cell = list.filter((p) => p.role === k && p.day === ph.day);
+      return `<td>${cell.length ? `<ul>${cell.map((p) => `<li>${esc(p.ch)}</li>`).join("")}</ul>` : ""}</td>`;
+    }).join("")}</tr>`).join("")}</tbody>`;
+}
+
+function renderAlways() {
+  $("#always").innerHTML = ALWAYS.map((p) => `<li><div class="when"><b>Jederzeit</b><small><span class="role" style="--c:${ROLES[p.role].c}">${ROLES[p.role].name}</span></small></div>${postCard(p, null, null)}</li>`).join("");
+}
+const renderAll = () => { renderPick(); renderMine(); renderCalendar(); renderAlways(); store(); };
+
+document.addEventListener("click", async (ev) => {
+  const role = ev.target.closest("[data-role]");
+  const lang = ev.target.closest("[data-lang]");
+  const copy = ev.target.closest("[data-copy]");
+  if (role) { state.role = role.dataset.role; renderAll(); }
+  if (lang) { state.lang = lang.dataset.lang; renderAll(); }
+  if (copy) {
+    await navigator.clipboard.writeText(copy.closest(".post").querySelector("pre").textContent);
+    const ok = copy.parentElement.querySelector(".ok");
+    ok.textContent = "Kopiert";
+    setTimeout(() => { ok.textContent = ""; }, 2000);
+  }
+});
+document.addEventListener("change", (ev) => {
+  if (ev.target.id === "show") { state.show = ev.target.value; renderAll(); }
+  const key = ev.target.dataset.done;
+  if (key) { ev.target.checked ? done.add(key) : done.delete(key); renderMine(); store(); }
+});
+renderAll();
+</script>
+</body>
+</html>

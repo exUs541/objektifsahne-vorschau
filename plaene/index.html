@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pläne | Objektif Kültür Merkezi</title>
+<link rel="stylesheet" href="plaene.css">
+<style>
+  .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .doors { grid-template-columns: 1fr; } }
+  .doors a { text-decoration: none; border: 2px solid var(--ink); border-radius: 8px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+  .doors a:hover { background: var(--mist); }
+  .doors small { font-weight: 800; color: var(--red-deep); text-transform: uppercase; letter-spacing: .05em; font-size: .78rem; }
+  .doors span { font-weight: 700; }
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>Pläne zur neuen Webseite</b>
+  <a href="index.html" aria-current="page">Übersicht</a><a href="baustellen.html">Was noch zu tun ist</a><a href="ablauf.html">Wer macht was</a><a href="kampagne.html">Kampagne</a></div></nav>
+<main class="wrap">
+  <header class="head">
+    <h1>Pläne für Webseite und Werbung</h1>
+    <p class="lead">Drei Arbeitshilfen für das Team des Objektif Kültür Merkezi. Sie gehören nicht zur Webseite und werden nicht mit ihr veröffentlicht.</p>
+  </header>
+  <div class="doors">
+    <a href="baustellen.html"><small>Für den Vorstand</small><h2>Was noch zu tun ist</h2><p>Ein Fahrplan in drei Etappen bis zum Start der neuen Seite und danach, und eine Tabelle mit Schreibweisen, die überall gleich sein sollten.</p><span>Zum Fahrplan →</span></a>
+    <a href="ablauf.html"><small>Für alle Beteiligten</small><h2>Wer macht was</h2><p>Das Ziel, die Rollen und ein Diagramm: Welche Rolle macht wann was bei einer Vorstellung, und was gibt sie weiter?</p><span>Zum Ablauf →</span></a>
+    <a href="kampagne.html"><small>Für alle, die einladen</small><h2>Kampagne</h2><p>Rolle wählen, Vorstellung wählen, und die fertigen Texte mit Datum erscheinen, auf Deutsch und Türkisch.</p><span>Zur Kampagne →</span></a>
+  </div>
+</main>
+<footer class="wrap">Häkchen und Auswahl werden nur in diesem Browser gespeichert.</footer>
+</body>
+</html>
