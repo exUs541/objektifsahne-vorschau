@@ -17,7 +17,10 @@
  *   price   online price at Eventim in euros, as the buyer pays it; add priceFrom: true for "from ..."
  *   atVenue optional: price when the ticket is bought at the house
  *   status  leave out, or "cancelled" / "soldout"
- *   reserve optional: link to the reservation ticket at the ticket provider (small fee, rest at the door)
+ *   studentPrice optional: price at the house for students with their ID
+ *           studentProposal: true shows it as "Vorschlag" until the team has decided
+ *   reserve optional: link to the reservation at the ticket provider (small fee, not taken off the price;
+ *           the guest buys the ticket at the door and is sure to get one)
  *   reserveFee optional: that fee in euros, 3 if left out
  *   lang    optional: language of the show, "tr", "de" or "both". Only fill in what you know.
  *
@@ -31,8 +34,10 @@ window.OKM_DATA = {
       title: "Entrikalı Dolap Komedyası",
       genre: "comedy",
       kind: "own",
-      price: 16.52,
+      price: 17,
       atVenue: 15,
+      studentPrice: 10,
+      studentProposal: true,
       play: "entrikali-dolap",
       image: "poster-entrikali-dolap.webp",
       tickets: "https://www.eventim-light.com/de/a/627bbd5a4a6dfb00f403b47c/e/6b194e53c29714bfdbaef498",

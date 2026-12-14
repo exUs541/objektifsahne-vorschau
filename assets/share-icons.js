@@ -36,7 +36,9 @@ window.OKM_ICONS = {
   plus: "s:M12 5v14M5 12h14",
   minus: "s:M5 12h14",
   download: "s:M12 4v11M7 11l5 5 5-5M5 20h14",
-  map: "s:M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"
+  back: "s:M19 12H5M11 6l-6 6 6 6",
+    youtube: "s:M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM10 9l5 3-5 3z",
+    map: "s:M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"
 };
 
 /* Flags for the language button and the show language (emoji flags show as letters on Windows).

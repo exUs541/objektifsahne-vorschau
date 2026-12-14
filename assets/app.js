@@ -21,10 +21,13 @@
       photo: "Foto", video: "Video", photos: "Fotos", pickYear: "Jahr wählen",
       nPhotos: (n) => (n === 1 ? "1 Foto" : `${n} Fotos`), nVideos: (n) => (n === 1 ? "1 Video" : `${n} Videos`), close: "Schließen", prev: "Vorheriges", nextShot: "Nächstes",
       soon: "Nach der Vorstellung erscheinen hier Fotos und Videos vom Abend.", noShots: "Von diesem Abend gibt es noch keine Fotos und Videos.",
-      reserve: (fee) => `Platz reservieren · ${fee}`, reserveNote: (fee) => `${fee} online, Rest an der Kasse. Du bekommst einen Code.`,
-      resTitle: "Reservierung (Demo, es wird nichts gebucht)", seats: "Plätze", fewer: "Ein Platz weniger", more: "Ein Platz mehr", firstName: "Vorname", email: "E-Mail",
-      go: "Weiter", back: "Zurück", pay: (sum) => `${sum} bezahlen (Demo)`, yourCode: "Dein Code", payAtDoor: (n, each) => `An der Kasse zahlen: ${n} × ${each}`,
-      payRest: "Den Rest zahlst du an der Kasse.", howTo: "So geht's an der Kasse: Code zeigen, Rest bezahlen, fertig.", saveCode: "Code speichern",
+      reserve: (fee) => `Ticket reservieren · ${fee}`, reserveNote: (fee, door) => `Für ${fee} ist dir ein Ticket sicher. Du kaufst es an der Kasse zum normalen Preis${door ? ` (${door})` : ""}.`,
+      resTitle: "Ticket reservieren (Demo, es wird nichts gebucht)", seats: "Tickets", fewer: "Ein Ticket weniger", more: "Ein Ticket mehr", firstName: "Vorname", email: "E-Mail",
+      go: "Weiter", back: "Zurück", pay: (sum) => `${sum} bezahlen (Demo)`, yourCode: "Dein Code", payAtDoor: (n, each) => `An der Kasse kaufen: ${n} × ${each}`,
+      payRest: "Das Ticket kaufst du an der Kasse.", howTo: "So geht's an der Kasse: Code zeigen, Ticket kaufen, fertig.", saveCode: "Code speichern",
+      fee: "Reservierungsgebühr", feeNote: "Sie wird nicht auf den Ticketpreis angerechnet.", students: (p) => `Studierende ${p}`, proposal: "Vorschlag",
+      roles: { author: "Autor", director: "Regie", cast: "Auf der Bühne", set: "Bühnenbild", costume: "Kostüm", light: "Licht", music: "Musik", ensemble: "Ensemble" },
+      noPerson: "Foto und Infos folgen.", character: (x) => `Rolle: ${x}`, sampleCharacter: "Rolle im Stück",
       spoken: { tr: "auf Türkisch", de: "auf Deutsch", both: "auf Türkisch und Deutsch" },
       free: "frei", taken: "belegt", weekOf: (d) => `Woche ab ${d}`, help: "Ich helfe", urgent: "Dringend", thanks: "Danke!", needsNone: "Gerade nichts. Danke!", needSubject: "Wunschliste", needBody: (x) => `Ich möchte helfen: ${x}\n\nName:\nTelefon:\n`,
       shotAlt: (kind, title) => `${kind} von „${title}“`,
@@ -45,10 +48,13 @@
       photo: "Fotoğraf", video: "Video", photos: "Fotoğraflar", pickYear: "Yıl seçin",
       nPhotos: (n) => `${n} fotoğraf`, nVideos: (n) => `${n} video`, close: "Kapat", prev: "Önceki", nextShot: "Sonraki",
       soon: "Gösteriden sonra akşamın fotoğraf ve videoları burada yer alacak.", noShots: "Bu akşamdan henüz fotoğraf ya da video yok.",
-      reserve: (fee) => `Yer ayırt · ${fee}`, reserveNote: (fee) => `${fee} internetten, kalanı gişede. Size bir kod verilir.`,
-      resTitle: "Rezervasyon (demo, hiçbir şey ayrılmaz)", seats: "Koltuk sayısı", fewer: "Bir koltuk azalt", more: "Bir koltuk artır", firstName: "Ad", email: "E-posta",
-      go: "Devam", back: "Geri", pay: (sum) => `${sum} öde (demo)`, yourCode: "Kodunuz", payAtDoor: (n, each) => `Gişede ödenecek: ${n} × ${each}`,
-      payRest: "Kalanı gişede ödersiniz.", howTo: "Gişede: kodu gösterin, kalanı ödeyin, hazır.", saveCode: "Kodu kaydet",
+      reserve: (fee) => `Bilet ayırt · ${fee}`, reserveNote: (fee, door) => `${fee} ile biletiniz garanti. Biletinizi gişede normal fiyattan${door ? ` (${door})` : ""} satın alırsınız.`,
+      resTitle: "Bilet ayırtma (demo, hiçbir şey ayrılmaz)", seats: "Bilet sayısı", fewer: "Bir bilet azalt", more: "Bir bilet artır", firstName: "Ad", email: "E-posta",
+      go: "Devam", back: "Geri", pay: (sum) => `${sum} öde (demo)`, yourCode: "Kodunuz", payAtDoor: (n, each) => `Gişede satın alınacak: ${n} × ${each}`,
+      payRest: "Biletinizi gişede satın alırsınız.", howTo: "Gişede: kodu gösterin, biletinizi alın, hazır.", saveCode: "Kodu kaydet",
+      fee: "Ayırtma ücreti", feeNote: "Bilet fiyatından düşülmez.", students: (p) => `Öğrenci ${p}`, proposal: "Öneri",
+      roles: { author: "Yazar", director: "Yönetmen", cast: "Sahnede", set: "Dekor", costume: "Kostüm", light: "Işık", music: "Müzik", ensemble: "Kadro" },
+      noPerson: "Fotoğraf ve bilgiler yakında.", character: (x) => `Rol: ${x}`, sampleCharacter: "Oyundaki rol",
       spoken: { tr: "Türkçe", de: "Almanca", both: "Türkçe ve Almanca" },
       free: "boş", taken: "dolu", weekOf: (d) => `${d} haftası`, help: "Yardım ederim", urgent: "Acil", thanks: "Teşekkürler!", needsNone: "Şu anda bir şey yok. Teşekkürler!", needSubject: "İhtiyaç listesi", needBody: (x) => `Yardım etmek istiyorum: ${x}\n\nAd:\nTelefon:\n`,
       shotAlt: (kind, title) => `“${title}” gösterisinden ${kind.toLowerCase()}`,
@@ -113,7 +119,10 @@
     return `<span class="spoken">${flags}${L.spoken[code]}</span>${e.lang ? "" : ` <span class="voice-tag">${L.sample}</span>`}`;
   };
 
-  /* ---------- reservation: a small fee online, the rest at the box office ---------- */
+  /* What a ticket costs at the house, with the price for students. */
+  const venueLine = (e) => `${L.venue(eur(e.atVenue))}${e.studentPrice ? `<span class="students">${ico("school")}${L.students(eur(e.studentPrice))}${e.studentProposal ? ` <span class="voice-tag">${L.proposal}</span>` : ""}</span>` : ""}`;
+
+  /* ---------- reservation: a small fee online for a sure ticket, bought at the box office ---------- */
   const reserveButton = (e) => {
     if (e.status || !(e.reserve || demo)) return "";
     const label = `${ico("ticket")}${L.reserve(eur(e.reserveFee ?? 3))}`;
@@ -146,7 +155,7 @@
       : `<span class="ev-noimg" aria-hidden="true"></span>`;
     const action = e.status
       ? `<p class="ev-status">${L[e.status]}</p>`
-      : `<p class="ev-price">${price(e)}${e.atVenue ? `<small>${L.venue(eur(e.atVenue))}</small>` : ""}</p>
+      : `<p class="ev-price">${price(e)}${e.atVenue ? `<small>${venueLine(e)}</small>` : ""}</p>
          <div class="ev-buttons">
            <a class="btn" href="${e.tickets}" target="_blank" rel="noopener" aria-label="${L.tickets}: ${esc(e.title)}">${ico("ticket")}${L.ticketsShort}</a>
            <button class="icon-btn" type="button" data-ics="${e.id}" aria-label="${L.calendar}: ${esc(e.title)}" title="${L.calendar}">${ico("calendar")}</button>
@@ -206,7 +215,7 @@
     const day = fmt(e.start, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const buy = e.status
       ? `<p class="ev-status">${L[e.status]}</p>`
-      : `<div class="buy-col"><a class="btn btn-red" href="${e.tickets}" target="_blank" rel="noopener">${ico("ticket")}${e.atVenue ? L.online : L.tickets}<span>${price(e)}</span></a>${e.atVenue ? `<span class="event-venue">${L.venue(eur(e.atVenue))}</span>` : ""}${reserveButton(e) ? `<div class="reserve" id="reservieren">${reserveButton(e)}<span class="note">${L.reserveNote(eur(e.reserveFee ?? 3))}</span></div>` : ""}</div>`;
+      : `<div class="buy-col"><a class="btn btn-red" href="${e.tickets}" target="_blank" rel="noopener">${ico("ticket")}${e.atVenue ? L.online : L.tickets}<span>${price(e)}</span></a>${e.atVenue ? `<span class="event-venue">${venueLine(e)}</span>` : ""}${reserveButton(e) ? `<div class="reserve" id="reservieren">${reserveButton(e)}<span class="note">${L.reserveNote(eur(e.reserveFee ?? 3), e.atVenue ? eur(e.atVenue) : "")}</span></div>` : ""}</div>`;
     const tools = `<div class="event-tools">
       ${e.status ? "" : `<button class="icon-btn" type="button" data-share data-share-title="${esc(e.title)}" data-share-start="${e.start}" data-share-story="${e.id}" aria-label="${L.share}" title="${L.share}">${ico("share")}</button>
       <button class="icon-btn" type="button" data-ics="${e.id}" aria-label="${L.calendar}" title="${L.calendar}">${ico("calendar")}</button>`}
@@ -218,7 +227,7 @@
       <p class="event-date"><time datetime="${e.start}">${rel ? `<b>${rel}</b>, ` : ""}${day}</time>${off ? "" : `<span>${time(e)}</span>`}</p>
       ${off || past
         ? `<p class="event-state">${off ? `<b>${L.cancelled}.</b> ${L.off}` : L.over}</p>
-           <a class="btn" href="programm.html">${L.toProgramme}</a>`
+           <a class="btn" href="index.html#termine">${L.toProgramme}</a>`
         : `<div class="event-buy">${buy}${tools}</div>`}`;
     if (location.hash === "#reservieren") $("#reservieren")?.scrollIntoView({ block: "center" });
     const disc = $("[data-day]");
@@ -228,10 +237,13 @@
   /* ---------- voices from the audience: only what data/voices.js lists, plus marked placeholders with ?beispiel ---------- */
   const subject = $("[data-voice-subject]");
   const titleOf = (key) => subject && [...subject.options].find((o) => o.value === key)?.text;
-  if (subject && location.hash.startsWith("#zu-")) {
+  const aboutFromAddress = () => {
+    if (!subject || !location.hash.startsWith("#zu-")) return;
     subject.value = location.hash.slice(4);
     $("#formular").scrollIntoView();
-  }
+  };
+  aboutFromAddress();
+  addEventListener("hashchange", aboutFromAddress);
   $$("[data-voices]").forEach((box) => {
     const key = box.dataset.voices;
     const list = (window.OKM_VOICES?.voices || []).filter((v) => key === "all" || v.about === key)
@@ -239,7 +251,7 @@
     if (demo) list.push({ about: key, name: L.sampleName, date: today.slice(0, 7), text: L.sampleText, sample: true });
     if (!list.length) {
       box.innerHTML = box.hasAttribute("data-compact")
-        ? `<p><a href="stimmen.html#zu-${key}">${L.writeVoice}</a></p>`
+        ? `<p><a href="stuecke.html#zu-${key}">${L.writeVoice}</a></p>`
         : `<p class="ev-empty">${L.noVoices}</p>`;
       return;
     }
@@ -256,10 +268,15 @@
   const SAMPLES = ["curtain-call", "entrikali-cast", "audience", "makeup", "stage-ensemble"]
     .map((n) => ({ src: `${IMG}${n}.webp`, thumb: `${IMG}${n}.webp`, sample: true }))
     .concat({ src: "../assets/video/festival-2025.mp4", still: `${IMG}fest-scene.webp`, thumb: `${IMG}fest-scene.webp`, video: true, sample: true });
-  const shotsOf = (id, samples = demo) => (window.OKM_GALLERY?.items || []).filter((m) => m.show === id).map((m) => {
-    const base = MEDIA + m.file.replace(/\.\w+$/, "");
-    return { ...m, src: MEDIA + m.file, still: `${base}.webp`, thumb: `${base}-s.webp`, video: /\.mp4$/i.test(m.file) };
-  }).concat(samples ? SAMPLES : []);
+  const playOf = (id) => data.programme.find((x) => x.id === id)?.play;
+  const shotsOf = (id, samples = demo, withPlay = true) => {
+    const own = (window.OKM_GALLERY?.items || []).filter((m) => m.show === id || (withPlay && m.show && m.show === playOf(id))).map((m) => {
+      const base = MEDIA + m.file.replace(/\.\w+$/, "");
+      return { ...m, src: MEDIA + m.file, still: `${base}.webp`, thumb: `${base}-s.webp`, video: /\.mp4$/i.test(m.file) };
+    });
+    /* No sample copy of a cast photo that is already there for real. */
+    return own.concat(samples ? SAMPLES.filter((x) => !(own.length && x.src.includes("entrikali-cast"))) : []);
+  };
 
   const ICON = (d) => `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   let box = null;
@@ -301,7 +318,7 @@
     $("[data-lb-stage]", box).innerHTML = m.video
       ? `<video src="${esc(m.src)}" poster="${esc(m.still)}" controls playsinline autoplay></video>`
       : `<img src="${esc(m.src)}" alt="${esc(m.alt?.[lang] || (m.poster ? `${L.poster}: ${shots.title}` : L.shotAlt(kind, shots.title)))}">`;
-    $("[data-lb-cap]", box).innerHTML = `<span>${m.poster ? L.poster : m.sample ? L.sample : `${kind}: ${esc(m.by || "Objektif Kültür Merkezi")}${SOURCE[m.from] ? ` · ${SOURCE[m.from]}` : ""}`}${/^https:\/\//.test(m.link || "") ? ` <a href="${esc(m.link)}" target="_blank" rel="noopener">${L.post}</a>` : ""}</span>${shots.length > 1 ? `<span>${at + 1} / ${shots.length}</span>` : ""}`;
+    $("[data-lb-cap]", box).innerHTML = `<span>${m.label ? esc(m.label[lang]) : m.poster ? L.poster : m.sample ? L.sample : `${kind}: ${esc(m.by || "Objektif Kültür Merkezi")}${SOURCE[m.from] ? ` · ${SOURCE[m.from]}` : ""}`}${/^https:\/\//.test(m.link || "") ? ` <a href="${esc(m.link)}" target="_blank" rel="noopener">${L.post}</a>` : ""}</span>${shots.length > 1 ? `<span>${at + 1} / ${shots.length}</span>` : ""}`;
     box.classList.toggle("is-single", shots.length < 2);
   };
 
@@ -320,7 +337,7 @@
     grid.innerHTML = `<ul class="shots">${list.map((m, i) => `
       <li${m.sample ? ' class="is-sample"' : ""}><button type="button" data-shot="${i}">
         <img src="${esc(m.thumb)}" alt="${esc(m.alt?.[lang] || L.shotAlt(m.video ? L.video : L.photo, list.title))}" loading="lazy">
-        ${m.video ? `<span class="shot-play" aria-hidden="true"></span>` : ""}${m.sample ? `<span class="voice-tag">${L.sample}</span>` : ""}</button></li>`).join("")}
+        ${m.video ? `<span class="shot-play" aria-hidden="true"></span>` : ""}${m.sample || m.label ? `<span class="voice-tag">${m.sample ? L.sample : esc(m.label[lang])}</span>` : ""}</button></li>`).join("")}
     </ul>`;
     grid.addEventListener("click", (ev) => {
       const btn = ev.target.closest("[data-shot]");
@@ -432,7 +449,7 @@
 
   /* ---------- past dates as cards: page "Rückblick" (all, by year) and programme (data-past="3", the latest) ---------- */
   const demoIds = new Set(demo ? archive.slice(0, 3).map((e) => e.id) : []);
-  const mediaOf = (e) => shotsOf(e.id, demoIds.has(e.id));
+  const mediaOf = (e) => shotsOf(e.id, demoIds.has(e.id), false);
   const count = (list) => {
     const v = list.filter((m) => m.video).length;
     return [list.length - v && L.nPhotos(list.length - v), v && L.nVideos(v)].filter(Boolean).join(" · ");
@@ -497,7 +514,13 @@
   let res = null;
   let opener = null;
   const booking = { e: null, step: 1, seats: 2, name: "", email: "", code: "" };
-  const money = () => ({ fee: booking.e.reserveFee ?? 3, rest: booking.e.atVenue ? booking.e.atVenue - (booking.e.reserveFee ?? 3) : null });
+  /* The fee is not taken off: at the door the guest pays the normal price. */
+  const money = () => ({ fee: booking.e.reserveFee ?? 3, door: booking.e.atVenue ?? null });
+  const atDoor = (n) => {
+    const { door } = money();
+    const { studentPrice } = booking.e;
+    return door === null ? L.payRest : `${L.payAtDoor(n, eur(door))}${studentPrice ? ` (${L.students(eur(studentPrice))})` : ""}`;
+  };
   const when2 = (e) => `${fmt(e.start, { weekday: "long", day: "numeric", month: "long" })}, ${time(e)}`;
   const makeCode = () => {
     /* No look-alikes like 0 and O or 1 and I: the box office reads the code aloud. */
@@ -506,7 +529,7 @@
   };
   const drawBooking = () => {
     const { e, step, seats } = booking;
-    const { fee, rest } = money();
+    const { fee } = money();
     const body = step === 1 ? `
       <div class="stepper" role="group" aria-label="${L.seats}">
         <span>${L.seats}</span>
@@ -518,14 +541,15 @@
       <label class="full"><span>${L.email}</span><input name="email" type="email" autocomplete="email" required value="${esc(booking.email)}"></label>
       <button class="btn btn-red" type="submit">${L.go}</button>`
       : step === 2 ? `
-      <p class="res-sum">${seats} × ${eur(fee)} = <b>${eur(seats * fee)}</b></p>
+      <p class="res-sum">${L.fee}: ${seats} × ${eur(fee)} = <b>${eur(seats * fee)}</b></p>
+      <p class="note">${L.feeNote}</p>
       <button class="btn btn-red" type="submit">${L.pay(eur(seats * fee))}</button>
       <button class="link" type="button" data-back>${L.back}</button>`
       : `
       <p class="res-label">${L.yourCode}</p>
       <p class="res-code">${booking.code}</p>
       <p><b>${esc(e.title)}</b><br>${when2(e)}<br>${L.seats}: ${seats}</p>
-      <p>${rest === null ? L.payRest : L.payAtDoor(seats, eur(rest))}</p>
+      <p>${atDoor(seats)}</p>
       <p class="note">${L.howTo}</p>
       <p class="cta-row"><button class="btn" type="button" data-save>${ico("download")}${L.saveCode}</button>
         <button class="icon-btn" type="button" data-ics="${e.id}" aria-label="${L.calendar}" title="${L.calendar}">${ico("calendar")}</button></p>`;
@@ -556,7 +580,7 @@
       }
       if (ev.target.closest("[data-back]")) { booking.step = 1; drawBooking(); $("[name=first]", res).focus(); }
       if (ev.target.closest("[data-save]")) {
-        const text = [L.resTitle, booking.code, booking.e.title, when2(booking.e), `${L.seats}: ${booking.seats}`, money().rest === null ? L.payRest : L.payAtDoor(booking.seats, eur(money().rest))].join("\r\n");
+        const text = [L.resTitle, booking.code, booking.e.title, when2(booking.e), `${L.seats}: ${booking.seats}`, atDoor(booking.seats)].join("\r\n");
         const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([text], { type: "text/plain" })), download: `${booking.code}.txt` });
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -587,6 +611,83 @@
     drawBooking();
     res.showModal();
   });
+
+  /* ---------- who is who: a click on a name opens a card with picture, role and accounts (data/people.js) ---------- */
+  const SOCIAL = [["instagram", "Instagram"], ["facebook", "Facebook"], ["tiktok", "TikTok"], ["x", "X"], ["youtube", "YouTube"], ["web", "Web"]];
+  let personCard = null;
+  let chosen = null;
+  const closeCard = (focus) => {
+    if (!chosen) return;
+    personCard.hidePopover();
+    chosen.setAttribute("aria-expanded", "false");
+    if (focus) chosen.focus();
+    chosen = null;
+  };
+  /* Right of the name; left of it or below when there is no room. */
+  const placeCard = () => {
+    const r = chosen.getBoundingClientRect();
+    const { offsetWidth: w, offsetHeight: h } = personCard;
+    const room = document.documentElement.clientWidth;
+    let x = r.right + 10;
+    let y = r.top + r.height / 2 - h / 2;
+    if (x + w > room - 8) x = r.left - w - 10;
+    if (x < 8) {
+      x = Math.max(8, Math.min(r.left, room - w - 8));
+      y = r.bottom + 8 + h > innerHeight - 8 ? r.top - h - 8 : r.bottom + 8;
+    }
+    personCard.style.left = `${x}px`;
+    personCard.style.top = `${Math.max(8, Math.min(y, innerHeight - h - 8))}px`;
+  };
+  const openCard = (btn) => {
+    if (!personCard) {
+      personCard = document.createElement("div");
+      personCard.className = "person-card";
+      personCard.popover = "manual";
+      personCard.setAttribute("role", "dialog");
+    }
+    const name = btn.dataset.person;
+    const who = window.OKM_PEOPLE?.[name] || {};
+    const sample = demo && !window.OKM_PEOPLE?.[name];
+    const character = who.roles?.[btn.dataset.production]?.[lang];
+    const job = btn.dataset.roleText || L.roles[btn.dataset.role] || "";
+    const links = SOCIAL.filter(([k]) => /^https:\/\//.test(who[k] || ""))
+      .map(([k, label]) => `<a href="${esc(who[k])}" target="_blank" rel="noopener" aria-label="${esc(name)}: ${label}" title="${label}">${ico(window.OKM_ICONS[k] ? k : "globe")}</a>`);
+    const initials = name.split(" ").map((p) => p[0]).filter(Boolean).slice(0, 2).join("");
+    personCard.setAttribute("aria-label", name);
+    personCard.innerHTML = `
+      ${who.photo ? `<img class="person-photo" src="${esc(MEDIA + who.photo)}" alt="${esc(name)}">` : `<span class="person-photo" aria-hidden="true">${esc(initials)}</span>`}
+      <div class="person-info">
+        <b>${esc(name)}</b>
+        ${job ? `<span>${esc(job)}</span>` : ""}
+        ${character ? `<span>${esc(L.character(character))}</span>` : ""}
+        ${links.length ? `<p class="person-links">${links.join("")}</p>` : ""}
+        ${sample ? `<span>${L.sampleCharacter} <span class="voice-tag">${L.sample}</span></span><p class="person-links is-sample" aria-hidden="true">${ico("instagram")}${ico("facebook")}${ico("tiktok")}</p>` : ""}
+        ${who.photo ? "" : `<small>${L.noPerson}</small>`}
+      </div>
+      <button class="person-close" type="button" data-person-close aria-label="${L.close}" title="${L.close}">${ico("close")}</button>`;
+    btn.after(personCard);
+    chosen = btn;
+    btn.setAttribute("aria-expanded", "true");
+    personCard.showPopover();
+    placeCard();
+  };
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-person]");
+    if (btn) {
+      const again = btn === chosen;
+      closeCard();
+      if (!again) openCard(btn);
+    } else if (ev.target.closest("[data-person-close]")) closeCard(true);
+    else if (chosen && !personCard.contains(ev.target)) closeCard();
+  });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeCard(true); });
+  /* The card follows its name and closes when the name has left the screen. */
+  addEventListener("scroll", () => {
+    if (!chosen) return;
+    const r = chosen.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) closeCard(); else placeCard();
+  }, { passive: true });
+  addEventListener("resize", () => closeCard());
 
   /* ---------- calendar file (.ics) ---------- */
   const toUtcStamp = (local) => {
@@ -662,4 +763,11 @@
     }).join("\n");
     location.href = `mailto:${form.dataset.join}?subject=${encodeURIComponent(`${form.dataset.subject}: ${$("select", form).selectedOptions[0].text}`)}&body=${encodeURIComponent(body)}`;
   });
+
+  /* Lists and pictures are drawn by this script and move things down: go to the addressed place again. */
+  /* A year (#2019) stands for its tab in the Rückblick. */
+  const target = /^#\d{4}$/.test(location.hash) ? "rueckblick" : location.hash.slice(1);
+  const aimed = target && document.getElementById(target);
+  if (aimed && location.hash !== "#reservieren") aimed.scrollIntoView({ behavior: "instant" });
+  if (location.hash.startsWith("#zu-")) aboutFromAddress();
 })();

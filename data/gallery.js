@@ -14,6 +14,8 @@
  *
  * Each item:
  *   show   id of the show in events.js; past entries: title and date, e.g. kabare-nostalji-2026-11-01
+ *          or the id of a play (src/content.mjs): then it shows on every date of that play
+ *   label  optional: { de: "...", tr: "..." } shown on the picture instead of the credit
  *   file   path inside site/media; a video (.mp4) also has <name>.webp as its still picture
  *   by     who took it: "@name" or a first name; leave out for the house
  *   from   instagram | tiktok | facebook | youtube; leave out for the team
@@ -25,6 +27,9 @@
  */
 window.OKM_GALLERY = {
   items: [
+    { show: "entrikali-dolap", file: "entrikali-dolap/teaser.mp4", label: { de: "Teaser aus Fotos", tr: "Fotoğraflardan tanıtım" } },
+    { show: "entrikali-dolap", file: "entrikali-dolap/cast.webp" },
+    { show: "entrikali-dolap", file: "entrikali-dolap/poster.webp", poster: true },
     /* new items go above this line */
   ]
 };

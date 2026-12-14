@@ -1,5 +1,5 @@
 /*
- * What the house needs right now: page "Was wir brauchen" (wunschliste.html).
+ * What the house needs right now: part "Was wir brauchen" of the page Mitmachen (mitmachen.html#brauchen).
  *
  *   kind    hands (people and time) | things (objects, devices, costumes) | money
  *   icon    a name from assets/share-icons.js, e.g. hand, box, euro, camera, key, users, star
