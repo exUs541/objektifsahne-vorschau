@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bewertung und Vorschläge | Objektif Kültür Merkezi</title>
+<link rel="stylesheet" href="plaene.css">
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  .box { background: var(--mist); border-top: 6px solid var(--ink); padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .box.good { border-top-color: var(--green); }
+  .box.bad { border-top-color: var(--red); }
+  ul, ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+  .done { font-weight: 700; color: var(--green); }
+  .open { font-weight: 700; color: var(--red-deep); }
+  .later { color: var(--muted); }
+  td:first-child { font-weight: 700; }
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>Pläne zur neuen Webseite</b>
+  <a href="../de/index.html">← Zur Webseite</a><a href="index.html">Übersicht</a><a href="baustellen.html">Was noch zu tun ist</a><a href="ablauf.html">Wer macht was</a><a href="kampagne.html">Kampagne</a><a href="bewertung.html" aria-current="page">Bewertung</a></div></nav>
+<main class="wrap">
+  <header class="head">
+    <h1>Bewertung und Vorschläge</h1>
+    <p class="lead">Was die neue Webseite leisten soll, wie gut der Entwurf das heute tut und was als Nächstes sinnvoll ist. Stand: 14. Dezember 2026.</p>
+    <div class="toc"><a href="#ziel">Ziel</a><a href="#bewertung">Bewertung</a><a href="#vorschlaege">Vorschläge</a><a href="#reservierung">Reservierung</a><a href="#saal">Saal</a><a href="#pflege">Pflege</a><a href="#fragen">Offene Fragen</a></div>
+  </header>
+
+  <section class="block" id="ziel">
+    <header><h2>Was die Webseite leisten soll</h2></header>
+    <p class="lead">Die Webseite ist eine Programmtafel. Sie beantwortet schnell: <b>Was läuft, wann, und wie bekomme ich einen Platz?</b> Das Gespräch mit dem Publikum findet in den sozialen Medien statt, die Seite verweist dorthin.</p>
+    <p>Alles, was diese Frage schneller beantwortet oder dem Team die Pflege leichter macht, ist wichtig. Alles andere ist zweitrangig.</p>
+  </section>
+
+  <section class="block" id="bewertung">
+    <header><h2>Ehrliche Bewertung des Entwurfs</h2></header>
+    <div class="two">
+      <div class="box good">
+        <h3>Gut</h3>
+        <ul>
+          <li>Programm mit Datum, Uhrzeit und Preis, Deutsch und Türkisch.</li>
+          <li>Eine Seite pro Vorstellung mit Ticket, Teilen, Kalender und Route.</li>
+          <li>Bild in der Link-Vorschau, Galerie je Abend und Rückblick seit 2004.</li>
+          <li>Wunschliste, Saal-Anfrage und eine Reservierungs-Demo.</li>
+        </ul>
+      </div>
+      <div class="box bad">
+        <h3>Schwach</h3>
+        <ul>
+          <li><b>Die Pflege braucht heute jemanden mit Technikkenntnissen:</b> Termine und Fotos stehen in Dateien, neue Seiten entstehen mit Befehlen. Das ist die größte Lücke (siehe <a href="#pflege">Pflege</a>).</li>
+          <li>Bei den Vorstellungen fehlt noch die Angabe, in welcher Sprache gespielt wird.</li>
+          <li>Einige frühere Ideen hätten das Ziel nicht vorangebracht und sind unten zurückgestellt.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Noch nicht geprüft: echte Handys, Fotos und Videos direkt vom iPhone und die Qualität der türkischen Texte.</p>
+  </section>
+
+  <section class="block" id="vorschlaege">
+    <header><h2>Vorschläge, neu sortiert</h2></header>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Vorschlag</th><th>Nutzen</th><th>Aufwand</th><th>Entscheidung nötig</th><th>Stand</th></tr></thead>
+        <tbody>
+          <tr><td>Ein Sprachknopf mit Flagge</td><td>Weniger Knöpfe, sofort verständlich</td><td>klein</td><td>nein</td><td class="done">gebaut</td></tr>
+          <tr><td>Icons statt Text, wo eindeutig</td><td>Schneller zu bedienen am Handy</td><td>klein</td><td>nein</td><td class="done">gebaut</td></tr>
+          <tr><td>„Was wir brauchen“ (Hände, Dinge, Geld)</td><td>Hilfe finden, gutes Material für Social Media</td><td>klein</td><td>echte Einträge</td><td class="done">gebaut</td></tr>
+          <tr><td>Demo-Leiste in der Vorschau</td><td>Schnell zwischen Demos und Plänen wechseln</td><td>klein</td><td>nein</td><td class="done">gebaut</td></tr>
+          <tr><td>Sprache jeder Vorstellung</td><td>Gäste wissen vorher, ob sie alles verstehen</td><td>klein</td><td>Angaben vom Team</td><td class="done">gebaut, leer</td></tr>
+          <tr><td>Termine für Google (strukturierte Daten)</td><td>Datum und Preis direkt in der Suche, sofern Google sie anzeigt</td><td>klein</td><td>nein</td><td class="done">gebaut</td></tr>
+          <tr><td>„Zuletzt bei uns“ auf der Startseite</td><td>Zeigt, was los war</td><td>klein</td><td>nein</td><td class="done">gebaut</td></tr>
+          <tr><td>Reservierung mit Code für etwa 3 €</td><td>Weniger leere Plätze, niedrigere Hürde</td><td>mittel</td><td>Anbieter und Preis</td><td class="open">entscheiden</td></tr>
+          <tr><td>Saal vermieten</td><td>Einnahmen an spielfreien Tagen</td><td>Seite gebaut, Klärung offen</td><td>vier Punkte unten</td><td class="open">entscheiden</td></tr>
+          <tr><td>Einfaches Eingabesystem</td><td>Jede Person im Team kann pflegen</td><td>groß</td><td>ja, und ein kurzer Test</td><td class="open">entscheiden</td></tr>
+          <tr><td>WhatsApp-Kanal neben Instagram</td><td>Ankündigungen erreichen Stammgäste direkt</td><td>klein</td><td>wer ihn betreut</td><td class="open">entscheiden</td></tr>
+          <tr><td>Gutscheine</td><td>Geschenkidee</td><td>mittel</td><td>Anbieter muss das können</td><td class="later">später: erst Reservierung klären</td></tr>
+          <tr><td>Seite für Gruppen und Schulen</td><td>Mehr Gruppenbesuche</td><td>mittel</td><td>Angebot festlegen</td><td class="later">später: kein Angebot festgelegt</td></tr>
+          <tr><td>„Dein erster Besuch“</td><td>Senkt Hemmschwellen</td><td>klein</td><td>Fakten zum Haus</td><td class="later">später: als kurze Fragen auf der Kontaktseite</td></tr>
+          <tr><td>Seite je Eigenproduktion mit Geschichte</td><td>Für Fans</td><td>mittel</td><td>Texte und Bilder</td><td class="later">zurückgestellt: hilft dem Programm wenig</td></tr>
+          <tr><td>„Menschen hinter Objektif“</td><td>Persönlicher</td><td>mittel</td><td>Einwilligungen</td><td class="later">zurückgestellt: besser auf Social Media</td></tr>
+          <tr><td>Eigene Besucherstatistik</td><td>Zahlen</td><td>mittel</td><td>Datenschutz</td><td class="later">zurückgestellt: die Netzwerke liefern Zahlen</td></tr>
+          <tr><td>Kalender-Abo aller Termine</td><td>Komfort</td><td>klein</td><td>nein</td><td class="later">zurückgestellt: jeder Termin hat schon einen Kalenderknopf</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="reservierung">
+    <header><h2>Reservierung mit Code</h2><p class="note">In der Vorschau als Demo, es wird nichts gebucht.</p></header>
+    <ol>
+      <li>Ein Gast reserviert online und zahlt eine kleine Gebühr.</li>
+      <li>Er bekommt einen Code.</li>
+      <li>An der Kasse zeigt er den Code, zahlt den Rest und ist drin.</li>
+    </ol>
+    <p><b>Preisvorschlag:</b> 3 € pro Platz, an der Kasse angerechnet. Ein Gast zahlt also 3 € online und 12 € im Haus, zusammen 15 € wie heute an der Kasse. Der Nachteil: Weniger Geld kommt im Voraus. Die Alternative wäre, die 3 € als Gebühr obendrauf zu nehmen. Das Team entscheidet.</p>
+    <p><b>Empfehlung: kein eigenes Bezahl- und Codesystem bauen.</b> Ehrenamtliche müssten es betreiben, mit Zahlungen, Datenschutz und Erstattungen. Ein Ticketanbieter vergibt Codes und hat eine Scan-App für den Einlass.</p>
+    <div class="two">
+      <div class="box">
+        <h3>A: Eventim Light (heute schon genutzt)</h3>
+        <p>Eine günstige Kategorie „Reservierung, Rest an der Abendkasse“. Ob das erlaubt ist und was es bei 3 € kostet, ist <b>offen</b>: bitte bei Eventim nachfragen.</p>
+      </div>
+      <div class="box">
+        <h3>B: pretix</h3>
+        <p>Deutscher Anbieter mit eigenen Codes und Scan-App. Laut Preisseite 2,5 % des Netto-Ticketpreises (etwa 0,08 € bei 3 €) plus Gebühr des Zahlungsanbieters; 500 kostenlose Tickets im Jahr.</p>
+        <p class="note">Quelle: <a href="https://pretix.eu/about/de/pricing" target="_blank" rel="noopener">pretix.eu, Preise</a>, gesehen am 14.12.2026. Vor der Entscheidung noch einmal prüfen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="saal">
+    <header><h2>Saal vermieten</h2><p class="note">Ja, aber als Anfrage mit persönlicher Bestätigung, nicht als Buchungssystem.</p></header>
+    <p>Vor dem Start klären:</p>
+    <ol>
+      <li>Erlaubt der Mietvertrag, den Saal weiterzugeben?</li>
+      <li>Steuern und Gemeinnützigkeit: Wie werden die Einnahmen behandelt? Bitte mit der Steuerberatung klären.</li>
+      <li>Versicherung und Hausordnung.</li>
+      <li>Wer schließt an diesen Tagen auf, übergibt und schließt ab?</li>
+    </ol>
+  </section>
+
+  <section class="block" id="pflege">
+    <header><h2>Pflege ohne Technikwissen</h2><p class="note">Noch nicht gebaut. Erst nach eurem Ja.</p></header>
+    <p>Ein Eingabesystem im Browser, auch am Handy: Formulare statt Dateien. Nach „Speichern“ erscheint die Änderung nach wenigen Minuten auf der Seite.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Aufgabe</th><th>Wer</th><th>Wie</th></tr></thead>
+        <tbody>
+          <tr><td>Neue Vorstellung</td><td>Programm &amp; Tickets</td><td>Titel, Datum, Preis, Ticket-Link, Plakat ausfüllen und speichern</td></tr>
+          <tr><td>Fotos vom Abend</td><td>Social Media</td><td>Vorstellung wählen, Bilder hochladen, Zustimmung abhaken</td></tr>
+          <tr><td>Wunschliste</td><td>Vorstand</td><td>Eintrag anlegen oder als erledigt markieren</td></tr>
+          <tr><td>Angaben zum Saal</td><td>Vorstand</td><td>Einmal ausfüllen</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Vorgeschlagen ist <a href="https://pagescms.org/docs/configuration/collaborators/" target="_blank" rel="noopener">Pages CMS</a>: Helfer werden per E-Mail eingeladen und brauchen kein GitHub-Konto. Wie die Anmeldung genau läuft und ob die Bedienung am Handy gut ist, prüft zuerst ein kurzer Test.</p>
+  </section>
+
+  <section class="block" id="fragen">
+    <header><h2>Offene Fragen an das Team</h2></header>
+    <ol>
+      <li>Wie viele Plätze hat der Saal, wie groß ist die Bühne, welche Licht- und Tontechnik gibt es?</li>
+      <li>Dürfen Küche oder Bar mitgenutzt werden? Wie ist der Saal barrierefrei (Zugang, Toiletten, Plätze)?</li>
+      <li>Die vier Punkte zur Saalvermietung oben.</li>
+      <li>Wie soll man spenden: Konto oder Spendenlink? Ist der Verein gemeinnützig und gibt er Spendenbescheinigungen?</li>
+      <li>In welcher Sprache wird jede Vorstellung gespielt?</li>
+      <li>Was fehlt gerade wirklich (Hilfe, Dinge)?</li>
+      <li>Reservierung: Eventim fragen oder pretix testen? 3 € angerechnet oder obendrauf?</li>
+      <li>Wer pflegt Termine, Fotos und Wunschliste?</li>
+      <li>Soll es einen WhatsApp-Kanal geben, und wer betreut ihn?</li>
+    </ol>
+  </section>
+</main>
+<footer class="wrap">Diese Seite gehört nicht zur Webseite und wird nicht mit ihr veröffentlicht.</footer>
+</body>
+</html>

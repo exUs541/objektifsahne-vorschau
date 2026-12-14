@@ -17,6 +17,11 @@
  *   price   online price at Eventim in euros, as the buyer pays it; add priceFrom: true for "from ..."
  *   atVenue optional: price when the ticket is bought at the house
  *   status  leave out, or "cancelled" / "soldout"
+ *   reserve optional: link to the reservation ticket at the ticket provider (small fee, rest at the door)
+ *   reserveFee optional: that fee in euros, 3 if left out
+ *   lang    optional: language of the show, "tr", "de" or "both". Only fill in what you know.
+ *
+ * After changing a date, price or status run node src/build.mjs again, so the data for Google follows.
  */
 window.OKM_DATA = {
   programme: [

@@ -10,7 +10,7 @@
   const L = {
     de: {
       today: "Heute", tomorrow: "Morgen", time: (t) => `${t} Uhr`, from: (p) => `ab ${p}`,
-      tickets: "Tickets kaufen", calendar: "In den Kalender", cancelled: "Abgesagt", soldout: "Ausverkauft",
+      tickets: "Tickets kaufen", ticketsShort: "Tickets", route: "Route planen", calendar: "In den Kalender", cancelled: "Abgesagt", soldout: "Ausverkauft",
       own: "Eigenproduktion", guest: "Gastspiel", festival: "Festival",
       noDate: "Zurzeit ist kein neuer Termin angesetzt.", next: "Nächster Termin",
       over: "Diese Vorstellung ist vorbei.", off: "Diese Vorstellung findet nicht statt.", toProgramme: "Aktuelles Programm",
@@ -19,8 +19,14 @@
       yes: "Ja", noVoices: "Noch keine Stimmen. Sei die erste Stimme.", writeVoice: "Warst du dabei? Schreib uns.", post: "Beitrag ansehen",
       sample: "Beispiel", sampleName: "Vorname", sampleText: "Hier steht, was ein Gast über den Abend schreibt: was gefallen hat und worauf man sich einstellen kann.",
       photo: "Foto", video: "Video", photos: "Fotos", pickYear: "Jahr wählen",
-      nPhotos: (n) => (n === 1 ? "1 Foto" : `${n} Fotos`), nVideos: (n) => (n === 1 ? "1 Video" : `${n} Videos`), close: "Schließen", prev: "Vorheriges", next: "Nächstes",
+      nPhotos: (n) => (n === 1 ? "1 Foto" : `${n} Fotos`), nVideos: (n) => (n === 1 ? "1 Video" : `${n} Videos`), close: "Schließen", prev: "Vorheriges", nextShot: "Nächstes",
       soon: "Nach der Vorstellung erscheinen hier Fotos und Videos vom Abend.", noShots: "Von diesem Abend gibt es noch keine Fotos und Videos.",
+      reserve: (fee) => `Platz reservieren · ${fee}`, reserveNote: (fee) => `${fee} online, Rest an der Kasse. Du bekommst einen Code.`,
+      resTitle: "Reservierung (Demo, es wird nichts gebucht)", seats: "Plätze", fewer: "Ein Platz weniger", more: "Ein Platz mehr", firstName: "Vorname", email: "E-Mail",
+      go: "Weiter", back: "Zurück", pay: (sum) => `${sum} bezahlen (Demo)`, yourCode: "Dein Code", payAtDoor: (n, each) => `An der Kasse zahlen: ${n} × ${each}`,
+      payRest: "Den Rest zahlst du an der Kasse.", howTo: "So geht's an der Kasse: Code zeigen, Rest bezahlen, fertig.", saveCode: "Code speichern",
+      spoken: { tr: "auf Türkisch", de: "auf Deutsch", both: "auf Türkisch und Deutsch" },
+      free: "frei", taken: "belegt", weekOf: (d) => `Woche ab ${d}`, help: "Ich helfe", urgent: "Dringend", thanks: "Danke!", needsNone: "Gerade nichts. Danke!", needSubject: "Wunschliste", needBody: (x) => `Ich möchte helfen: ${x}\n\nName:\nTelefon:\n`,
       shotAlt: (kind, title) => `${kind} von „${title}“`,
       empty: "Zurzeit sind keine weiteren Termine veröffentlicht. Neue Vorstellungen kündigen wir hier und auf Instagram an.",
       noneNext: "Der nächste Termin wird bald bekannt gegeben.", shows: (n) => (n === 1 ? "1 Termin" : `${n} Termine`), in: "in",
@@ -28,7 +34,7 @@
     },
     tr: {
       today: "Bugün", tomorrow: "Yarın", time: (t) => t, from: (p) => `${p}'dan başlayan`,
-      tickets: "Bilet al", calendar: "Takvime ekle", cancelled: "İptal edildi", soldout: "Tükendi",
+      tickets: "Bilet al", ticketsShort: "Bilet", route: "Yol tarifi al", calendar: "Takvime ekle", cancelled: "İptal edildi", soldout: "Tükendi",
       own: "Kendi yapımımız", guest: "Konuk oyun", festival: "Festival",
       noDate: "Şu anda planlanmış yeni bir tarih yok.", next: "Sıradaki tarih",
       over: "Bu gösteri sona erdi.", off: "Bu gösteri yapılmayacak.", toProgramme: "Güncel program",
@@ -37,14 +43,27 @@
       yes: "Evet", noVoices: "Henüz yorum yok. İlk yorum sizden olsun.", writeVoice: "İzlediniz mi? Bize yazın.", post: "Gönderiyi gör",
       sample: "Örnek", sampleName: "Ad", sampleText: "Burada bir seyircinin gece hakkında yazdıkları yer alır: neyi beğendiği ve neye hazırlıklı olunabileceği.",
       photo: "Fotoğraf", video: "Video", photos: "Fotoğraflar", pickYear: "Yıl seçin",
-      nPhotos: (n) => `${n} fotoğraf`, nVideos: (n) => `${n} video`, close: "Kapat", prev: "Önceki", next: "Sonraki",
+      nPhotos: (n) => `${n} fotoğraf`, nVideos: (n) => `${n} video`, close: "Kapat", prev: "Önceki", nextShot: "Sonraki",
       soon: "Gösteriden sonra akşamın fotoğraf ve videoları burada yer alacak.", noShots: "Bu akşamdan henüz fotoğraf ya da video yok.",
+      reserve: (fee) => `Yer ayırt · ${fee}`, reserveNote: (fee) => `${fee} internetten, kalanı gişede. Size bir kod verilir.`,
+      resTitle: "Rezervasyon (demo, hiçbir şey ayrılmaz)", seats: "Koltuk sayısı", fewer: "Bir koltuk azalt", more: "Bir koltuk artır", firstName: "Ad", email: "E-posta",
+      go: "Devam", back: "Geri", pay: (sum) => `${sum} öde (demo)`, yourCode: "Kodunuz", payAtDoor: (n, each) => `Gişede ödenecek: ${n} × ${each}`,
+      payRest: "Kalanı gişede ödersiniz.", howTo: "Gişede: kodu gösterin, kalanı ödeyin, hazır.", saveCode: "Kodu kaydet",
+      spoken: { tr: "Türkçe", de: "Almanca", both: "Türkçe ve Almanca" },
+      free: "boş", taken: "dolu", weekOf: (d) => `${d} haftası`, help: "Yardım ederim", urgent: "Acil", thanks: "Teşekkürler!", needsNone: "Şu anda bir şey yok. Teşekkürler!", needSubject: "İhtiyaç listesi", needBody: (x) => `Yardım etmek istiyorum: ${x}\n\nAd:\nTelefon:\n`,
       shotAlt: (kind, title) => `“${title}” gösterisinden ${kind.toLowerCase()}`,
       empty: "Şu anda duyurulmuş başka etkinlik yok. Yeni gösterileri burada ve Instagram'da duyuruyoruz.",
       noneNext: "Bir sonraki tarih yakında duyurulacak.", shows: (n) => `${n} etkinlik`, in: "",
       genre: { comedy: "Komedi", standup: "Stand-up", sketch: "İnteraktif komedi", theatre: "Tiyatro", storytelling: "Anlatı tiyatrosu", party: "Parti", festival: "Festival" }
     }
   }[lang];
+
+  /* Icons from share-icons.js. They are decoration: the control needs its own text or aria-label. */
+  const ico = (name) => {
+    const path = window.OKM_ICONS[name];
+    const line = path.startsWith("s:");
+    return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ${line ? 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' : 'fill="currentColor"'}><path d="${line ? path.slice(2) : path}"/></svg>`;
+  };
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -61,6 +80,8 @@
   const now = isPreview ? `${preview}T12:00` : berlin(Date.now());
   const cutoff = isPreview ? `${preview}T09:00` : berlin(Date.now() - 3 * 36e5);
   const today = now.slice(0, 10);
+  /* ?beispiel shows marked sample content and demo features. */
+  const demo = new URLSearchParams(location.search).has("beispiel");
 
   const utc = (iso) => new Date(`${iso.slice(0, 10)}T12:00:00Z`);
   const addDays = (iso, n) => new Date(utc(iso).getTime() + n * 864e5).toISOString().slice(0, 10);
@@ -84,6 +105,23 @@
     ...(data.archive || []).map((a) => ({ ...a, id: a.id || `${slug(a.t)}-${a.d}`, cover: a.image ? IMG + a.image : a.img ? `${IMG}archive/${a.img}.webp` : "" }))
   ].sort((a, b) => b.d.localeCompare(a.d));
 
+  /* ---------- language of a show: only what events.js says, a marked sample with ?beispiel ---------- */
+  const spoken = (e, sample = false) => {
+    const code = e.lang || (sample ? "tr" : "");
+    if (!L.spoken[code]) return "";
+    const flags = (code === "both" ? ["tr", "de"] : [code]).map((c) => window.OKM_FLAGS[c]).join("");
+    return `<span class="spoken">${flags}${L.spoken[code]}</span>${e.lang ? "" : ` <span class="voice-tag">${L.sample}</span>`}`;
+  };
+
+  /* ---------- reservation: a small fee online, the rest at the box office ---------- */
+  const reserveButton = (e) => {
+    if (e.status || !(e.reserve || demo)) return "";
+    const label = `${ico("ticket")}${L.reserve(eur(e.reserveFee ?? 3))}`;
+    return e.reserve
+      ? `<a class="btn btn-line" href="${esc(e.reserve)}" target="_blank" rel="noopener">${label}</a>`
+      : `<button class="btn btn-line" type="button" data-reserve="${e.id}">${label}</button>`;
+  };
+
   /* ---------- next show ---------- */
   const nextBox = $("[data-next]");
   if (nextBox) {
@@ -95,7 +133,7 @@
       $("[data-next-body]", nextBox).innerHTML = `
         <p class="next-date"><time datetime="${e.start}">${rel ? `<b>${rel}</b>, ` : ""}${fmt(e.start, { weekday: "long", day: "numeric", month: "long" })}<span>${time(e)}</span></time></p>
         <p class="next-title"><a href="${e.id}.html">${esc(e.title)}</a></p>
-        <a class="btn btn-light" href="${e.tickets}" target="_blank" rel="noopener">${L.tickets}<span>${price(e)}</span></a>`;
+        <a class="btn btn-light" href="${e.tickets}" target="_blank" rel="noopener">${ico("ticket")}${L.ticketsShort}<span>${price(e)}</span></a>`;
     }
   }
 
@@ -109,8 +147,11 @@
     const action = e.status
       ? `<p class="ev-status">${L[e.status]}</p>`
       : `<p class="ev-price">${price(e)}${e.atVenue ? `<small>${L.venue(eur(e.atVenue))}</small>` : ""}</p>
-         <a class="btn" href="${e.tickets}" target="_blank" rel="noopener" aria-label="${L.tickets}: ${esc(e.title)}">${L.tickets}</a>
-         <button class="link" type="button" data-ics="${e.id}" aria-label="${L.calendar}: ${esc(e.title)}">${L.calendar}</button>`;
+         <div class="ev-buttons">
+           <a class="btn" href="${e.tickets}" target="_blank" rel="noopener" aria-label="${L.tickets}: ${esc(e.title)}">${ico("ticket")}${L.ticketsShort}</a>
+           <button class="icon-btn" type="button" data-ics="${e.id}" aria-label="${L.calendar}: ${esc(e.title)}" title="${L.calendar}">${ico("calendar")}</button>
+         </div>
+         ${reserveButton(e)}`;
     return `
       <li class="ev${off ? " is-off" : ""}" id="${e.id}" data-kind="${e.kind}">
         <time class="ev-date" datetime="${e.start}">
@@ -120,7 +161,7 @@
         <div class="ev-media">${media}</div>
         <div class="ev-main">
           <h3><a href="${e.id}.html">${esc(e.title)}</a></h3>
-          <p class="ev-meta">${L.genre[e.genre]}, ${L[e.kind]}</p>
+          <p class="ev-meta">${L.genre[e.genre]}, ${L[e.kind]} ${spoken(e)}</p>
           <p class="ev-text">${esc(e.text[lang])}</p>
         </div>
         <div class="ev-action">${action}</div>
@@ -151,7 +192,7 @@
   $$("[data-play]").forEach((box) => {
     const e = upcoming.find((x) => x.title === box.dataset.play && !x.status);
     box.innerHTML = e
-      ? `<a href="${e.id}.html">${L.next}: ${fmt(e.start, { day: "numeric", month: "long", year: "numeric" })}, ${time(e)}</a><a class="btn" href="${e.tickets}" target="_blank" rel="noopener">${L.tickets}</a>`
+      ? `<a href="${e.id}.html">${L.next}: ${fmt(e.start, { day: "numeric", month: "long", year: "numeric" })}, ${time(e)}</a><a class="btn" href="${e.tickets}" target="_blank" rel="noopener">${ico("ticket")}${L.ticketsShort}</a>`
       : `<span class="note">${L.noDate}</span>`;
   });
 
@@ -165,23 +206,26 @@
     const day = fmt(e.start, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const buy = e.status
       ? `<p class="ev-status">${L[e.status]}</p>`
-      : `<div class="buy-col"><a class="btn btn-red" href="${e.tickets}" target="_blank" rel="noopener">${e.atVenue ? L.online : L.tickets}<span>${price(e)}</span></a>${e.atVenue ? `<span class="event-venue">${L.venue(eur(e.atVenue))}</span>` : ""}</div>`;
+      : `<div class="buy-col"><a class="btn btn-red" href="${e.tickets}" target="_blank" rel="noopener">${ico("ticket")}${e.atVenue ? L.online : L.tickets}<span>${price(e)}</span></a>${e.atVenue ? `<span class="event-venue">${L.venue(eur(e.atVenue))}</span>` : ""}${reserveButton(e) ? `<div class="reserve" id="reservieren">${reserveButton(e)}<span class="note">${L.reserveNote(eur(e.reserveFee ?? 3))}</span></div>` : ""}</div>`;
+    const tools = `<div class="event-tools">
+      ${e.status ? "" : `<button class="icon-btn" type="button" data-share data-share-title="${esc(e.title)}" data-share-start="${e.start}" data-share-story="${e.id}" aria-label="${L.share}" title="${L.share}">${ico("share")}</button>
+      <button class="icon-btn" type="button" data-ics="${e.id}" aria-label="${L.calendar}" title="${L.calendar}">${ico("calendar")}</button>`}
+      <a class="icon-btn" href="${esc(facts.dataset.map)}" target="_blank" rel="noopener" aria-label="${L.route}" title="${L.route}">${ico("pin")}</a>
+    </div>`;
     facts.classList.toggle("is-off", off || past);
-    $("[data-meta]").textContent = `${L.genre[e.genre]}, ${L[e.kind]}`;
+    $("[data-meta]").innerHTML = `${L.genre[e.genre]}, ${L[e.kind]} ${spoken(e, demo)}`;
     facts.innerHTML = `
       <p class="event-date"><time datetime="${e.start}">${rel ? `<b>${rel}</b>, ` : ""}${day}</time>${off ? "" : `<span>${time(e)}</span>`}</p>
       ${off || past
         ? `<p class="event-state">${off ? `<b>${L.cancelled}.</b> ${L.off}` : L.over}</p>
            <a class="btn" href="programm.html">${L.toProgramme}</a>`
-        : `<div class="event-buy">${buy}
-             <button class="btn btn-line btn-share" type="button" data-share data-share-title="${esc(e.title)}" data-share-start="${e.start}" data-share-story="${e.id}">${window.OKM_SHARE_ICON}${L.share}</button>
-             <button class="link" type="button" data-ics="${e.id}">${L.calendar}</button></div>`}`;
+        : `<div class="event-buy">${buy}${tools}</div>`}`;
+    if (location.hash === "#reservieren") $("#reservieren")?.scrollIntoView({ block: "center" });
     const disc = $("[data-day]");
     if (disc) disc.innerHTML = `<b>${fmt(e.start, { day: "numeric" })}</b><span>${fmt(e.start, { month: "long" })}</span>`;
   }
 
   /* ---------- voices from the audience: only what data/voices.js lists, plus marked placeholders with ?beispiel ---------- */
-  const demo = new URLSearchParams(location.search).has("beispiel");
   const subject = $("[data-voice-subject]");
   const titleOf = (key) => subject && [...subject.options].find((o) => o.value === key)?.text;
   if (subject && location.hash.startsWith("#zu-")) {
@@ -230,7 +274,7 @@
       <p class="lb-cap" data-lb-cap></p>
       <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="${L.close}">${ICON("M6 6l12 12M18 6L6 18")}</button>
       <button class="lb-btn lb-prev" type="button" data-lb="-1" aria-label="${L.prev}">${ICON("M15 5l-7 7 7 7")}</button>
-      <button class="lb-btn lb-next" type="button" data-lb="1" aria-label="${L.next}">${ICON("M9 5l7 7-7 7")}</button>`;
+      <button class="lb-btn lb-next" type="button" data-lb="1" aria-label="${L.nextShot}">${ICON("M9 5l7 7-7 7")}</button>`;
     document.body.append(box);
     box.addEventListener("click", (ev) => {
       const btn = ev.target.closest("[data-lb]");
@@ -287,6 +331,64 @@
   /* The pictures make the page longer after the browser jumped to #galerie: jump again. */
   if (location.hash === "#galerie") $("#galerie")?.scrollIntoView();
 
+  /* ---------- what the house needs: data/needs.js, plus marked samples with ?beispiel ---------- */
+  const sample = (kind, icon, de, tr, extra = {}) => ({ kind, icon, title: { de, tr }, sample: true, ...extra });
+  const NEED_SAMPLES = [
+    sample("hands", "ticket", "Kasse und Einlass an Vorstellungsabenden", "Gösteri akşamlarında gişe ve karşılama", { urgent: true }),
+    sample("hands", "star", "Licht und Ton", "Işık ve ses"),
+    sample("hands", "camera", "Fotos und kurze Videos für #ObjektifSahne", "#ObjektifSahne için fotoğraf ve kısa video"),
+    sample("hands", "globe", "Übersetzen Deutsch–Türkisch", "Almanca–Türkçe çeviri"),
+    sample("things", "box", "Zwei LED-Scheinwerfer", "İki LED spot", { urgent: true }),
+    sample("things", "music", "Funkmikrofone", "Telsiz mikrofon"),
+    sample("things", "users", "Klappstühle", "Katlanır sandalye"),
+    sample("things", "star", "Requisiten aus den 70ern und 80ern", "70'ler ve 80'lerden dekor eşyası"),
+    sample("things", "check", "Eine Nähmaschine für Kostüme", "Kostümler için dikiş makinesi", { done: true })
+  ];
+  const needs = window.OKM_NEEDS?.items.length ? window.OKM_NEEDS.items : demo ? NEED_SAMPLES : [];
+  $$("[data-needs]").forEach((box) => {
+    const list = needs.filter((n) => n.kind === box.dataset.needs);
+    if (!list.length) { box.innerHTML = box.dataset.needs === "money" ? "" : `<p class="ev-empty">${L.needsNone}</p>`; return; }
+    box.innerHTML = `<ul class="needs">${list.map((n) => `
+      <li class="need${n.done ? " is-done" : ""}">
+        ${ico(n.done ? "check" : n.icon || "hand")}
+        <h3>${esc(n.title[lang])}</h3>
+        ${n.text ? `<p>${esc(n.text[lang])}</p>` : ""}
+        <p class="need-tags">${n.urgent && !n.done ? `<span class="badge">${L.urgent}</span>` : ""}${n.sample ? `<span class="voice-tag">${L.sample}</span>` : ""}</p>
+        ${n.done ? `<p class="need-done">${L.thanks}</p>` : `<a class="btn" href="mailto:${box.dataset.mail}?subject=${encodeURIComponent(`${L.needSubject}: ${n.title[lang]}`)}&body=${encodeURIComponent(L.needBody(n.title[lang]))}">${ico("hand")}${L.help}</a>`}
+      </li>`).join("")}</ul>`;
+  });
+  $$("[data-needs-count]").forEach((el) => {
+    const count = needs.filter((n) => n.kind === el.dataset.needsCount && !n.done).length;
+    el.textContent = count || "";
+  });
+  /* The cards make the page longer after the browser jumped to the section: jump again. */
+  if (["#haende", "#dinge", "#geld"].includes(location.hash)) $(location.hash)?.scrollIntoView();
+
+  /* ---------- room hire: the next eight weeks, a day is taken when a show is on ---------- */
+  const freeBox = $("[data-free]");
+  if (freeBox) {
+    const taken = new Set(all.filter((e) => e.status !== "cancelled").map((e) => e.start.slice(0, 10)));
+    const weeks = [];
+    for (let i = 1; i <= 56; i++) {
+      const day = addDays(today, i);
+      const monday = addDays(day, -((utc(day).getUTCDay() + 6) % 7));
+      if (weeks.at(-1)?.monday !== monday) weeks.push({ monday, days: [] });
+      weeks.at(-1).days.push(day);
+    }
+    freeBox.innerHTML = weeks.map((w) => `
+      <div class="free-week"><h3>${L.weekOf(fmt(w.monday, { day: "numeric", month: "long" }))}</h3><ul>${w.days.map((d) => {
+        const busy = taken.has(d);
+        return `<li style="grid-column-start:${((utc(d).getUTCDay() + 6) % 7) + 1}"><button type="button" data-free-day="${d}" aria-pressed="false"${busy ? " disabled" : ""} aria-label="${fmt(d, { weekday: "long", day: "numeric", month: "long" })}: ${busy ? L.taken : L.free}"><span>${fmt(d, { weekday: "short" })}</span><b>${fmt(d, { day: "numeric" })}</b>${busy ? `<small>${L.taken}</small>` : ""}</button></li>`;
+      }).join("")}</ul></div>`).join("");
+    freeBox.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("[data-free-day]");
+      if (!btn) return;
+      $$("[data-free-day]", freeBox).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      $("[data-join] [name=date]").value = btn.dataset.freeDay;
+      $("#anfrage").scrollIntoView();
+    });
+  }
+
   /* ---------- month overview ---------- */
   const months = $("[data-months]");
   if (months) {
@@ -335,6 +437,11 @@
     const v = list.filter((m) => m.video).length;
     return [list.length - v && L.nPhotos(list.length - v), v && L.nVideos(v)].filter(Boolean).join(" · ");
   };
+  /* The same numbers with icons for the badge; the words stay in the button's aria-label. */
+  const badge = (list) => {
+    const v = list.filter((m) => m.video).length;
+    return [list.length - v && `${ico("camera")}${list.length - v}`, v && `${ico("play")}${v}`].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
+  };
   const when = (e) => (e.end
     ? `${fmt(e.d, { day: "numeric", month: "short" })} – ${fmt(e.end, { day: "numeric", month: "short", year: "numeric" })}`
     : fmt(e.d, { day: "numeric", month: "short", year: "numeric" }));
@@ -349,7 +456,7 @@
     return `
       <li class="past-card">
         ${media.length || cover
-          ? `<button type="button" class="past-cover${e.whole && cover === e.cover ? " is-whole" : ""}" data-open="${e.id}" aria-label="${esc(`${media.length ? count(media) : L.poster}: ${e.t}`)}">${face}${media.length ? `<span class="past-count">${count(media)}</span>` : ""}${media.some((m) => m.sample) ? `<span class="voice-tag">${L.sample}</span>` : ""}</button>`
+          ? `<button type="button" class="past-cover${e.whole && cover === e.cover ? " is-whole" : ""}" data-open="${e.id}" aria-label="${esc(`${media.length ? count(media) : L.poster}: ${e.t}`)}">${face}${media.length ? `<span class="past-count" aria-hidden="true">${badge(media)}</span>` : ""}${media.some((m) => m.sample) ? `<span class="voice-tag">${L.sample}</span>` : ""}</button>`
           : `<div class="past-cover">${face}</div>`}
         <p class="past-date"><time datetime="${e.d}">${when(e)}</time></p>
         <h3>${href ? `<a href="${href}">${esc(e.t)}</a>` : esc(e.t)}</h3>
@@ -384,6 +491,101 @@
       history.replaceState(null, "", `${location.search}#${btn.dataset.year}`);
     });
     pick(years.includes(location.hash.slice(1)) ? location.hash.slice(1) : years[0]);
+  });
+
+  /* ---------- reservation demo: nothing is sent or stored ---------- */
+  let res = null;
+  let opener = null;
+  const booking = { e: null, step: 1, seats: 2, name: "", email: "", code: "" };
+  const money = () => ({ fee: booking.e.reserveFee ?? 3, rest: booking.e.atVenue ? booking.e.atVenue - (booking.e.reserveFee ?? 3) : null });
+  const when2 = (e) => `${fmt(e.start, { weekday: "long", day: "numeric", month: "long" })}, ${time(e)}`;
+  const makeCode = () => {
+    /* No look-alikes like 0 and O or 1 and I: the box office reads the code aloud. */
+    const letters = "ACDEFHJKMNPRTUVWXY3479";
+    return `OKM-${[...crypto.getRandomValues(new Uint8Array(4))].map((n) => letters[n % letters.length]).join("")}`;
+  };
+  const drawBooking = () => {
+    const { e, step, seats } = booking;
+    const { fee, rest } = money();
+    const body = step === 1 ? `
+      <div class="stepper" role="group" aria-label="${L.seats}">
+        <span>${L.seats}</span>
+        <button class="icon-btn" type="button" data-seats="-1" aria-label="${L.fewer}">${ico("minus")}</button>
+        <output aria-live="polite">${seats}</output>
+        <button class="icon-btn" type="button" data-seats="1" aria-label="${L.more}">${ico("plus")}</button>
+      </div>
+      <label class="full"><span>${L.firstName}</span><input name="first" autocomplete="given-name" required value="${esc(booking.name)}"></label>
+      <label class="full"><span>${L.email}</span><input name="email" type="email" autocomplete="email" required value="${esc(booking.email)}"></label>
+      <button class="btn btn-red" type="submit">${L.go}</button>`
+      : step === 2 ? `
+      <p class="res-sum">${seats} × ${eur(fee)} = <b>${eur(seats * fee)}</b></p>
+      <button class="btn btn-red" type="submit">${L.pay(eur(seats * fee))}</button>
+      <button class="link" type="button" data-back>${L.back}</button>`
+      : `
+      <p class="res-label">${L.yourCode}</p>
+      <p class="res-code">${booking.code}</p>
+      <p><b>${esc(e.title)}</b><br>${when2(e)}<br>${L.seats}: ${seats}</p>
+      <p>${rest === null ? L.payRest : L.payAtDoor(seats, eur(rest))}</p>
+      <p class="note">${L.howTo}</p>
+      <p class="cta-row"><button class="btn" type="button" data-save>${ico("download")}${L.saveCode}</button>
+        <button class="icon-btn" type="button" data-ics="${e.id}" aria-label="${L.calendar}" title="${L.calendar}">${ico("calendar")}</button></p>`;
+    res.innerHTML = `
+      <div class="res-head"><h2 id="res-title">${L.resTitle}</h2><button class="icon-btn" type="button" data-res-close aria-label="${L.close}" title="${L.close}">${ico("close")}</button></div>
+      <p class="res-show">${esc(e.title)}, ${when2(e)}</p>
+      <form novalidate>${body}</form>`;
+  };
+  const bookingDialog = () => {
+    if (res) return res;
+    res = document.createElement("dialog");
+    res.className = "res";
+    res.setAttribute("aria-labelledby", "res-title");
+    document.body.append(res);
+    const keep = () => {
+      if (booking.step !== 1) return;
+      booking.name = $("[name=first]", res).value;
+      booking.email = $("[name=email]", res).value;
+    };
+    res.addEventListener("click", (ev) => {
+      if (ev.target === res || ev.target.closest("[data-res-close]")) return res.close();
+      const seat = ev.target.closest("[data-seats]");
+      if (seat) {
+        keep();
+        booking.seats = Math.min(6, Math.max(1, booking.seats + Number(seat.dataset.seats)));
+        $("output", res).textContent = booking.seats;
+        return;
+      }
+      if (ev.target.closest("[data-back]")) { booking.step = 1; drawBooking(); $("[name=first]", res).focus(); }
+      if (ev.target.closest("[data-save]")) {
+        const text = [L.resTitle, booking.code, booking.e.title, when2(booking.e), `${L.seats}: ${booking.seats}`, money().rest === null ? L.payRest : L.payAtDoor(booking.seats, eur(money().rest))].join("\r\n");
+        const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([text], { type: "text/plain" })), download: `${booking.code}.txt` });
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+    });
+    res.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      if (booking.step === 1) {
+        if (!ev.target.reportValidity()) return;
+        keep();
+        booking.step = 2;
+      } else {
+        booking.code = makeCode();
+        booking.step = 3;
+      }
+      drawBooking();
+      $(booking.step === 2 ? "[type=submit]" : "[data-save]", res).focus();
+    });
+    res.addEventListener("close", () => opener?.focus());
+    return res;
+  };
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-reserve]");
+    if (!btn) return;
+    opener = btn;
+    Object.assign(booking, { e: all.find((x) => x.id === btn.dataset.reserve), step: 1, seats: 2, name: "", email: "", code: "" });
+    bookingDialog();
+    drawBooking();
+    res.showModal();
   });
 
   /* ---------- calendar file (.ics) ---------- */
@@ -426,8 +628,25 @@
   /* Keep the previewed day while moving between pages. */
   if (isPreview || demo) document.addEventListener("click", (ev) => {
     const a = ev.target.closest("a");
-    if (a && a.host === location.host && a.pathname.endsWith(".html")) a.search = location.search;
+    if (a && !a.hasAttribute("data-keep") && a.host === location.host && a.pathname.endsWith(".html")) a.search = location.search;
   });
+
+  /* Demo bar of the preview: samples on or off, look at another day. */
+  const goWith = (name, value) => {
+    const url = new URL(location.href);
+    if (value === null) url.searchParams.delete(name); else url.searchParams.set(name, value);
+    location.href = url;
+  };
+  const samplesButton = $('[data-demo="samples"]');
+  samplesButton?.setAttribute("aria-pressed", String(demo));
+  samplesButton?.addEventListener("click", () => goWith("beispiel", demo ? null : ""));
+  const dayInput = $('[data-demo="date"]');
+  if (dayInput) {
+    dayInput.value = isPreview ? preview : "";
+    dayInput.addEventListener("change", () => goWith("date", dayInput.value || null));
+    $('[data-demo="today"]').hidden = !isPreview;
+    $('[data-demo="today"]').addEventListener("click", () => goWith("date", null));
+  }
 
   /* "Become a member" leads to the form with that topic already chosen. */
   $$("[data-topic]").forEach((a) => a.addEventListener("click", () => { $("[data-join] select").value = a.dataset.topic; }));

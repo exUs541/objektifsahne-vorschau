@@ -14,5 +14,34 @@ window.OKM_ICONS = {
   link: "s:M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1",
   text: "s:M8 4h9l3 3v13H8zM5 8v13h10M11 10h6M11 13h6M11 16h4",
   more: "s:M5 12h.01M12 12h.01M19 12h.01",
-  close: "s:M6 6l12 12M18 6 6 18"
+  close: "s:M6 6l12 12M18 6 6 18",
+  calendar: "s:M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 11h16M8 3v4M16 3v4",
+  pin: "s:M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  phone: "s:M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z",
+  ticket: "s:M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4zM14 7v1M14 11v2M14 16v1",
+  camera: "s:M4 8a2 2 0 0 1 2-2h1.5L9 4h6l1.5 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM12 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",
+  play: "s:M7 4l13 8-13 8z",
+  hand: "s:M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 5.5v-1a1.5 1.5 0 0 1 3 0V11M14 5a1.5 1.5 0 0 1 3 0v8.5a7 7 0 0 1-7 7c-2.6 0-4.1-1.1-5.7-3.3L3 14.5a1.6 1.6 0 0 1 2.5-2L8 15",
+  box: "s:M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5 12 12l9-4.5M12 12v9",
+  euro: "s:M18 6.5A7 7 0 1 0 18 17.5M4 10h9M4 14h9",
+  key: "s:M7.5 19.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM10.5 12.5 20 3M16 7l3 3M13.5 9.5 16 12",
+  check: "s:M4 12.5 9.5 18 20 6.5",
+  globe: "s:M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.500 2.700 3.500 5.700 3.500 9s-1 6.300-3.500 9c-2.500-2.700-3.500-5.700-3.500-9s1-6.300 3.500-9z",
+  users: "s:M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.300M18 14.500c2.100.9 3.500 2.900 3.500 5.500",
+  book: "s:M12 6c-2-1.500-4.500-2-8-2v14c3.500 0 6 .500 8 2 2-1.500 4.500-2 8-2V4c-3.500 0-6 .500-8 2zM12 6v14",
+  music: "s:M9 18V6l11-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+  school: "s:M12 4 2 9l10 5 10-5zM6 11.500V17c0 1.400 2.700 3 6 3s6-1.600 6-3v-5.500M22 9v6",
+  star: "s:M12 3l2.700 5.600 6.100.8-4.500 4.200 1.200 6.100L12 16.700l-5.500 3 1.200-6.100-4.500-4.200 6.100-.8z",
+  repeat: "s:M4 12V9a3 3 0 0 1 3-3h12M16 3l3 3-3 3M20 12v3a3 3 0 0 1-3 3H5M8 21l-3-3 3-3",
+  plus: "s:M12 5v14M5 12h14",
+  minus: "s:M5 12h14",
+  download: "s:M12 4v11M7 11l5 5 5-5M5 20h14",
+  map: "s:M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"
+};
+
+/* Flags for the language button and the show language (emoji flags show as letters on Windows).
+   Turkish flag: proportions of the construction sheet of the Turkish Flag Law (2:3, G = 800 here). */
+window.OKM_FLAGS = {
+  de: `<svg class="flag" viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><path fill="#000" d="M0 0h3v2H0z"/><path fill="#d00" d="M0 .667h3V2H0z"/><path fill="#ffce00" d="M0 1.333h3V2H0z"/></svg>`,
+  tr: `<svg class="flag" viewBox="0 0 1200 800" aria-hidden="true"><path fill="#e30a17" d="M0 0h1200v800H0z"/><circle cx="425" cy="400" r="200" fill="#fff"/><circle cx="475" cy="400" r="160" fill="#e30a17"/><path fill="#fff" d="m583.334 400 180.901 58.779-111.804-153.885v190.212l111.804-153.885z"/></svg>`
 };
