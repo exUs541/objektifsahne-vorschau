@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wachstum | Pläne</title>
+<link rel="stylesheet" href="plaene.css">
+<style>
+  main > section.block { grid-template-columns: minmax(0, 1fr); }
+  ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .two > *, .three > * { min-width: 0; }
+  @media (max-width: 900px) { .two, .three { grid-template-columns: minmax(0, 1fr); } }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .box.hl { border: 2px solid var(--ink); }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; border: 1.5px solid; white-space: nowrap; vertical-align: middle; }
+  .tag.ok { color: var(--green); border-color: var(--green); }
+  .tag.unv { color: #8a5a00; border-color: #c98a00; }
+  .tag.hyp { color: var(--red-deep); border-color: var(--red); border-style: dashed; }
+  .short { list-style: none; padding: 0; counter-reset: k; gap: 10px; }
+  .short li { counter-increment: k; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+  .short li::before { content: counter(k); width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .funnel { display: grid; gap: 6px; }
+  .funnel div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .funnel b { background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 4px; text-align: center; }
+  .funnel div:nth-child(2) b { margin-inline: 6px; } .funnel div:nth-child(3) b { margin-inline: 12px; } .funnel div:nth-child(4) b { margin-inline: 18px; } .funnel div:nth-child(5) b { margin-inline: 24px; background: var(--red); }
+  @media (max-width: 600px) { .funnel div { grid-template-columns: minmax(0, 1fr); } .funnel b { margin-inline: 0 !important; } }
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; }
+  .pillar { border-top: 6px solid var(--c); border-radius: 6px; background: var(--mist); padding: 14px; display: grid; gap: 8px; align-content: start; }
+  .pillar h3 { color: var(--c); }
+  .pillar small { font-weight: 700; color: var(--muted); }
+  .pillar ul { padding-left: 18px; font-size: .94rem; }
+  .weeks { display: grid; gap: 12px; }
+  .week { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; }
+  .week h3 span { color: var(--muted); font-weight: 600; font-size: .9rem; }
+  .audit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; }
+  .audit label { display: grid; gap: 4px; font-weight: 700; font-size: .9rem; }
+  .audit input { font: inherit; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 4px; min-height: 40px; width: 100%; }
+  .bars { display: grid; gap: 6px; }
+  .bars div { display: grid; grid-template-columns: 150px minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: .9rem; }
+  .bars i { display: block; height: 14px; border-radius: 3px; background: var(--c, var(--ink)); }
+  .verdict { font-weight: 700; }
+  .ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; list-style: none; padding: 0; }
+  .ideas li { border-left: 5px solid var(--c); background: #fff; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); padding: 10px 12px; display: grid; gap: 4px; }
+  .ideas li small { color: var(--muted); font-weight: 700; }
+  .ideas li[hidden] { display: none; }
+  .do-dont li { padding-left: 4px; }
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>Pläne zur neuen Webseite</b>
+  <a href="../de/index.html">← Zur Webseite</a><a href="index.html">Übersicht</a><a href="baustellen.html">Was noch zu tun ist</a><a href="ablauf.html">Wer macht was</a><a href="kampagne.html">Kampagne</a><a href="wachstum.html" aria-current="page">Wachstum</a><a href="bewertung.html">Bewertung</a>
+</div></nav>
+
+<main class="wrap">
+  <header class="head">
+    <h1>Wachstum: von Followern zu Gästen</h1>
+    <p class="lead">Ein Plan, wie das Haus in den sozialen Medien natürlich wächst und mehr Menschen in die Vorstellungen kommen. Ohne Werbebudget, machbar für ein Team aus Freiwilligen. Entwurf vom 15.12.2026.</p>
+    <nav class="toc" aria-label="Inhalt">
+      <a href="#kurz">Kurzfassung</a><a href="#diagnose">Diagnose</a><a href="#messen">Messen</a><a href="#saeulen">Abwechslung</a><a href="#formate">Kanäle</a><a href="#reels">Gute Reels</a><a href="#gaeste">Follower → Gäste</a><a href="#blase">Neue Leute</a><a href="#takt">Takt</a><a href="#zwoelf">12 Wochen</a><a href="#check">Selbstcheck</a><a href="#ideen">Ideen</a>
+    </nav>
+  </header>
+
+  <section class="block" id="kurz">
+    <header><h2>Kurzfassung</h2></header>
+    <div class="box hl">
+      <p><b>Nicht einfach mehr posten, sondern anders.</b> Plakate informieren die, die schon folgen. Neue Leute erreicht das Haus über Menschen und Bühne in Bewegung. Zu Gästen werden sie, wenn sie im richtigen Moment erinnert werden und genau wissen, was sie erwartet.</p>
+      <ol class="short">
+        <li><span><b>Weniger Plakate, mehr Menschen.</b> Höchstens jeder vierte Beitrag ist eine reine Ankündigung. Der Rest zeigt Bühne, Ensemble, Proben und Publikum.</span></li>
+        <li><span><b>Reels für neue Leute, Stories für Stammgäste.</b> Reels laufen vor allem bei Menschen, die dem Haus noch nicht folgen. Stories sehen fast nur Follower, dort wird erinnert.</span></li>
+        <li><span><b>Die ganze türkischsprachige Region erreichen.</b> Die Vorstellungen sind auf Türkisch, also bleibt alles auf Türkisch. Wachstum liegt bei den Türkischsprachigen in Nürnberg, Fürth, Erlangen und Umgebung, die das Haus noch nicht kennen.</span></li>
+        <li><span><b>Jede Einladung beantwortet alles:</b> Was ist das, für wen, wann, wo, was kostet es, wie komme ich an eine Karte.</span></li>
+        <li><span><b>Gemeinsam posten.</b> Ensemble, Gäste und Partner teilen Beiträge mit dem Haus. So sehen auch deren Follower sie.</span></li>
+        <li><span><b>Messen, was Gäste bringt.</b> An der Kasse eine Strichliste: „Wie habt ihr von uns erfahren?“ Nach 12 Wochen wird verdoppelt, was wirkt, und gestrichen, was nicht wirkt.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="diagnose">
+    <header><h2>1. Diagnose: Warum Follower nicht automatisch kommen</h2><p class="note">Zwischen „folgt“ und „sitzt im Saal“ liegen fünf Schritte. An jedem gehen Menschen verloren.</p></header>
+    <div class="funnel">
+      <div><b>Sehen</b><span>Der Beitrag erscheint überhaupt. Bei Followern hängt das davon ab, ob sie mit dem Haus interagieren. Bei Nicht-Followern davon, ob Instagram den Beitrag empfiehlt.</span></div>
+      <div><b>Hängen bleiben</b><span>Der Beitrag weckt ein Gefühl: Lachen, Neugier, „das ist ja mein Nachbar“. Ein Plakat tut das selten.</span></div>
+      <div><b>Sich entscheiden</b><span>Alle Fragen sind beantwortet: Für wen, welche Sprache, wann, Preis, Karten. Und es gibt einen Grund, jetzt zu kommen.</span></div>
+      <div><b>Hinkommen</b><span>Erinnerung kurz vorher: 7 Tage, 1 Tag, am Tag selbst. Sonst wird aus „mal schauen“ nichts.</span></div>
+      <div><b>Wiederkommen</b><span>Nach dem Abend: Danke, Fotos, Stimmen, nächster Termin. Wer einmal da war, kommt am ehesten wieder und bringt andere mit.</span></div>
+    </div>
+
+    <div class="two">
+      <div class="box"><h3>Was öffentlich zu sehen ist</h3>
+        <p class="note">Nur die 12 neuesten der 521 Instagram-Beiträge sind ohne Anmeldung sichtbar. Das reicht nicht für ein Urteil, zeigt aber eine Richtung.</p>
+        <ul>
+          <li>6 von 12 sind Grafiken und Plakate mit viel Text, 6 sind Fotos oder Videos von Bühne, Probe und Kinderclub.</li>
+          <li>Die Videos sind meist aus dem Zuschauerraum gefilmt: weit weg, dunkel, ohne Gesichter in Nahaufnahme.</li>
+          <li>Texte auf Türkisch, passend zu den Vorstellungen. Einzelne Plakate tragen deutsche Zeilen.</li>
+          <li>Die Themen sind gut gemischt: Kurse, Kinderclub, neue Spielzeit, Komödie, Kabarett, Gastspiel.</li>
+          <li>Zwei verschiedene Instagram-Kürzel und zwei Webadressen in den Profilbeschreibungen.</li>
+        </ul>
+      </div>
+      <div class="box"><h3>Vermutungen, die das Team prüft</h3>
+        <ul>
+          <li><span class="tag hyp">Vermutung</span> Die Beiträge erreichen vor allem die, die schon folgen. Prüfen: in den Statistiken der Anteil „Nicht-Follower“ an der Reichweite.</li>
+          <li><span class="tag hyp">Vermutung</span> Plakate werden kaum weiterempfohlen. Instagram schreibt selbst, dass Reels, die überwiegend aus Text bestehen, wenig gezeigt werden <span class="tag ok">geprüft</span>.</li>
+          <li><span class="tag hyp">Vermutung</span> Die Wiederholung, die du spürst, liegt weniger am Thema als an der Form: immer wieder Plakat, Plakat, Plakat.</li>
+          <li><span class="tag hyp">Vermutung</span> Viele Türkischsprachige in der Region kennen das Haus noch gar nicht. Die Follower sind vor allem der bestehende Kreis.</li>
+          <li><span class="tag hyp">Vermutung</span> Es fehlt die Erinnerung in den letzten Tagen vor dem Termin.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="messen">
+    <header><h2>2. Messen: Was zu Gästen führt</h2><p class="note">Erst vier Wochen messen, dann Ziele setzen. Follower allein sind keine gute Zahl: Sie sagen nichts darüber, wer kommt.</p></header>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Zahl</th><th>Wo</th><th>Was sie sagt</th></tr></thead>
+      <tbody>
+        <tr><th>Reichweite bei Nicht-Followern</th><td>Instagram-Statistiken je Beitrag</td><td>Erreicht das Haus neue Menschen?</td></tr>
+        <tr><th>Geteilt und gespeichert</th><td>je Beitrag</td><td>Ist der Inhalt so gut, dass jemand ihn weiterschickt? Das ist das stärkste Zeichen</td></tr>
+        <tr><th>Wiedergabedauer bei Reels</th><td>je Reel</td><td>Bleiben die Leute dran?</td></tr>
+        <tr><th>Profilaufrufe und Link-Klicks</th><td>Konto-Statistik</td><td>Wird aus Interesse Absicht?</td></tr>
+        <tr><th>„Interessiert“ bei Facebook-Veranstaltungen</th><td>je Veranstaltung</td><td>Wie viele planen zu kommen?</td></tr>
+        <tr><th>Gäste je Vorstellung</th><td>Kasse</td><td>Das eigentliche Ziel</td></tr>
+        <tr><th>„Wie habt ihr von uns erfahren?“</th><td>Strichliste an der Kasse</td><td>Instagram, Facebook, WhatsApp, Freunde, Plakat, Presse, Verein, schon mal da gewesen</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Instagram-Statistiken gibt es für Profikonten. Welche Zahlen genau angezeigt werden, prüft die Social-Rolle in der App <span class="tag unv">nicht geprüft</span>. Instagram nennt als wichtigste Signale für Reels: ob sie bis zum Ende angesehen, geteilt und geliked werden <span class="tag ok">geprüft</span>.</p>
+  </section>
+
+  <section class="block" id="saeulen">
+    <header><h2>3. Abwechslung: Fünf Säulen statt Plakat-Schleife</h2><p class="note">Jeder Beitrag gehört zu einer Säule. Pro Woche kommen mindestens drei verschiedene vor. Faustregel für den Monat in Klammern.</p></header>
+    <div class="pillars">
+      <article class="pillar" style="--c:#d41920"><h3>Bühne</h3><small>Neue Leute erreichen (30 %)</small><ul><li>Szenen mit Pointe, 10 bis 20 Sekunden</li><li>Der beste Satz des Stücks</li><li>Reaktion des Publikums im Saal</li></ul></article>
+      <article class="pillar" style="--c:#1f5fa8"><h3>Menschen</h3><small>Bindung (20 %)</small><ul><li>„Wer spielt wen“ in 30 Sekunden</li><li>Lampenfieber, Lieblingsrolle, erster Auftritt</li><li>Team hinter der Bühne: Technik, Kasse, Maske</li></ul></article>
+      <article class="pillar" style="--c:#c2410c"><h3>Hinter den Kulissen</h3><small>Neugier (20 %)</small><ul><li>Probe, Versprecher, Lachanfälle</li><li>Kostüm, Maske, Bühnenbau im Zeitraffer</li><li>Von der Leseprobe bis zur Premiere</li></ul></article>
+      <article class="pillar" style="--c:#6b21a8"><h3>Publikum</h3><small>Vertrauen (10 %)</small><ul><li>Kurze Stimmen nach der Vorstellung</li><li>Geteilte Stories von Gästen</li><li>„Zum ersten Mal hier“</li></ul></article>
+      <article class="pillar" style="--c:#1f7a4d"><h3>Haus und Gemeinschaft</h3><small>Zugehörigkeit (10 %)</small><ul><li>Kurse, Kinderclub, Festival</li><li>Feiertage, Welttheatertag</li><li>Mitmachen und Spenden</li></ul></article>
+      <article class="pillar" style="--c:#242322"><h3>Ankündigung</h3><small>Information (höchstens 10 %)</small><ul><li>Plakat mit Termin und Karten</li><li>Nur noch mit neuem Anlass: neuer Termin, wenige Karten, Zusatzvorstellung</li></ul></article>
+    </div>
+    <div class="box"><h3>Regeln gegen Wiederholung</h3><ul>
+      <li>Kein Plakat zweimal. Wer an einen Termin erinnert, zeigt etwas Neues: eine Szene, ein Gesicht, eine Stimme. Das Plakat bleibt in der Story oder im Highlight.</li>
+      <li>Gleiches Stück, anderer Blick: einmal Bühne, einmal Mensch, einmal Kulisse.</li>
+      <li>Der erste Satz und die erste Sekunde sind jedes Mal anders: Frage, Pointe, Überraschung.</li>
+      <li>Ein Monatsplan auf einer Seite: Wer den Monat überblickt, sieht Wiederholungen, bevor sie passieren.</li>
+    </ul></div>
+  </section>
+
+  <section class="block" id="formate">
+    <header><h2>4. Jeder Kanal hat eine Aufgabe</h2></header>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Kanal und Format</th><th>Aufgabe</th><th>Für wen</th></tr></thead>
+      <tbody>
+        <tr><th>Instagram Reels</th><td>Neue Menschen erreichen. Instagram zeigt Reels überwiegend Menschen, die dem Konto nicht folgen <span class="tag ok">geprüft</span></td><td>Nicht-Follower</td></tr>
+        <tr><th>Test-Reels (Trial Reels)</th><td>Ein Reel zuerst nur Nicht-Followern zeigen und sehen, ob es ankommt. Kommt es an, geht es an alle <span class="tag ok">geprüft</span>. Ob das Konto sie nutzen kann, zeigt die App</td><td>Nicht-Follower, zum Ausprobieren</td></tr>
+        <tr><th>Instagram Karussell</th><td>Mehr Tiefe, wird gespeichert und geteilt: „5 Dinge, die du über dieses Stück wissen solltest“</td><td>Follower und Interessierte</td></tr>
+        <tr><th>Instagram Stories</th><td>Erinnern, nahbar sein, Fragen stellen, Link zu den Karten. Stories sehen vor allem Follower <span class="tag ok">geprüft</span></td><td>Stammgäste</td></tr>
+        <tr><th>Gemeinsame Beiträge (Collab)</th><td>Ein Beitrag erscheint gleichzeitig bei Haus und Partner, beide Publikumskreise sehen ihn <span class="tag unv">nicht geprüft</span></td><td>Follower der Partner</td></tr>
+        <tr><th>Highlights</th><td>Dauerhafte Auskunft: Programm, Karten und Anfahrt, Kurse, Kinderclub, Stimmen, Festival</td><td>Erstbesucher auf dem Profil</td></tr>
+        <tr><th>Facebook-Veranstaltung</th><td>Für jeden Termin. „Interessiert“ bringt Erinnerungen, lokale Auffindbarkeit <span class="tag unv">nicht geprüft</span></td><td>Älteres und lokales Publikum</td></tr>
+        <tr><th>Facebook-Seite</th><td>Dieselben Inhalte wie Instagram, gerne ausführlicher. Teilen in passende lokale Gruppen, mit Maß</td><td>Älteres Publikum, Familien</td></tr>
+        <tr><th>WhatsApp</th><td>Die persönliche Einladung aus dem Ensemble (siehe <a href="kampagne.html">Kampagne</a>). Später ein Kanal nur für Termine</td><td>Freunde, Familien, Gemeinde</td></tr>
+        <tr><th>X</th><td>Seit Jahren wenig genutzt. Vorschlag: einen angehefteten Beitrag mit Verweis auf Instagram und die Webseite, sonst ruhen lassen</td><td>kaum</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="block" id="reels">
+    <header><h2>5. Reels, die neue Leute erreichen</h2><p class="note">Hier entscheidet sich das Wachstum. Instagram belohnt, was bis zum Ende geschaut und weitergeschickt wird.</p></header>
+    <div class="two">
+      <div class="box"><h3>So wird gefilmt</h3><ul>
+        <li><b>Hochkant</b> und <b>nah</b>: Gesichter, Hände, Requisiten. Nicht die ganze Bühne von hinten.</li>
+        <li><b>Bei der Generalprobe filmen</b>, nicht in der Vorstellung: freie Plätze, kein Publikum gestört, Wiederholung möglich.</li>
+        <li><b>Ton nah an der Quelle</b>: Handy nah an die Spielenden oder ein kleines Ansteckmikrofon.</li>
+        <li><b>Gutes Licht</b>: Bühnenlicht an, Kamera nicht gegen den Scheinwerfer.</li>
+        <li>Ein Termin im Monat als <b>Drehtag</b>: In einer Probe 10 bis 15 kurze Stücke filmen, das reicht für einen Monat.</li>
+      </ul></div>
+      <div class="box"><h3>So wird geschnitten</h3><ul>
+        <li><b>Die erste Sekunde zählt</b>: mit der Pointe, einer Frage oder einer Bewegung beginnen, nicht mit Logo oder Titel.</li>
+        <li><b>10 bis 30 Sekunden</b>, eine Idee pro Reel.</li>
+        <li><b>Türkische Untertitel</b>, groß und mittig. Viele schauen ohne Ton.</li>
+        <li><b>Am Ende</b>: Titel, Datum, „Karten: Link im Profil“. Kurz.</li>
+        <li><b>Nur Eigenes</b>: Instagram zeigt Reels mit Wasserzeichen, Rahmen, niedriger Auflösung, viel Text oder Inhalten anderer seltener <span class="tag ok">geprüft</span>.</li>
+        <li><b>Musik</b>: nur aus der Instagram-Bibliothek. Für Profikonten kann die Auswahl eingeschränkt sein <span class="tag unv">nicht geprüft</span>.</li>
+      </ul></div>
+    </div>
+    <p class="note">Quelle der geprüften Angaben: <a href="https://about.instagram.com/blog/announcements/instagram-ranking-explained" target="_blank" rel="noopener">Instagram Ranking Explained</a>, <a href="https://creators.instagram.com/original-content-guidelines/" target="_blank" rel="noopener">Richtlinien zu Originalinhalten</a>, <a href="https://creators.instagram.com/blog/instagram-trial-reels" target="_blank" rel="noopener">Trial Reels</a>.</p>
+  </section>
+
+  <section class="block" id="gaeste">
+    <header><h2>6. Aus Followern werden Gäste</h2></header>
+    <div class="two">
+      <div class="box"><h3>Jede Einladung beantwortet</h3><ul>
+        <li><b>Was ist das?</b> Komödie, Kabarett, Kinderstück, in einem Satz.</li>
+        <li><b>Für wen?</b> Familien, Erwachsene, ab welchem Alter.</li>
+        <li><b>Wann und wo?</b> Datum, Uhrzeit, Adresse.</li>
+        <li><b>Was kostet es, wie komme ich an Karten?</b> An der Abendkasse, Reservierung oder online.</li>
+      </ul></div>
+      <div class="box"><h3>Gründe, jetzt zu kommen</h3><ul>
+        <li>Erinnerung 7 Tage, 1 Tag und am Tag selbst, mit Countdown in der Story.</li>
+        <li>„Nur noch wenige Plätze“, aber nur, wenn es stimmt.</li>
+        <li>Gruppen: Vereine, Schulklassen, Firmen gezielt ansprechen.</li>
+        <li>„Bring jemanden mit, der noch nie hier war“: eine Idee, über die das Team entscheidet.</li>
+        <li>Nach dem Abend sofort: Danke, Fotos, nächster Termin. Wer begeistert ist, bucht dann.</li>
+      </ul></div>
+    </div>
+    <div class="box"><h3>Vor Ort Follower gewinnen</h3><ul>
+      <li>Ein QR-Code im Foyer und auf dem Programmzettel: „Folge uns, dann verpasst du keinen Termin.“</li>
+      <li>Eine Fotoecke mit Hashtag des Hauses. Gäste posten, das Haus teilt ihre Stories (nur mit Zustimmung).</li>
+      <li>Vor der Vorstellung eine kurze Ansage: „Wer uns heute markiert, erscheint in unserer Story.“</li>
+    </ul></div>
+  </section>
+
+  <section class="block" id="blase">
+    <header><h2>7. Neue Menschen über die eigene Gemeinde hinaus</h2></header>
+    <div class="three">
+      <div class="box"><h3>Die ganze Region</h3><p>Das Publikum ist türkischsprachig, aber nicht nur in der eigenen Gemeinde: Fürth, Erlangen, Schwabach und das Umland, Studierende, die zweite und dritte Generation, Familien über den Kinderclub. Ortsangaben und Hashtags für die Region nutzen.</p></div>
+      <div class="box"><h3>Gemeinsam mit anderen</h3><p>Gemeinsame Beiträge mit Ensemble-Mitgliedern, Gastkünstlern, türkischen Vereinen, Studierendengruppen, Elternnetzwerken (Kinderclub) und türkischsprachigen Geschäften in der Region. Jeder Partner bringt sein Publikum mit.</p></div>
+      <div class="box"><h3>Lokal auffindbar</h3><p>Ort „Objektif Kültür Merkezi, Nürnberg“ an jedem Beitrag. Termine dort eintragen, wo Türkischsprachige in der Region nachschauen: Vereinsrundbriefe, Gemeindegruppen, türkischsprachige Lokalmedien. Presse wie in der <a href="kampagne.html">Kampagne</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="takt">
+    <header><h2>8. Takt: machbar für Freiwillige</h2><p class="note">Lieber jede Woche wenig als einmal viel. Instagram nennt keine offizielle Zahl, wie oft man posten soll <span class="tag unv">nicht geprüft</span>, wichtig ist die Regelmäßigkeit.</p></header>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Woche</th><th>Reels</th><th>Foto oder Karussell</th><th>Stories</th><th>Zeit</th></tr></thead>
+      <tbody>
+        <tr><th>Normale Woche</th><td>2</td><td>1</td><td>an 3 Tagen</td><td>etwa 3 Stunden</td></tr>
+        <tr><th>3 Wochen vor einer Vorstellung</th><td>2 bis 3</td><td>1 bis 2</td><td>täglich, mit Countdown</td><td>etwa 4 Stunden, Texte aus der <a href="kampagne.html">Kampagne</a></td></tr>
+        <tr><th>Nach einer Vorstellung</th><td>1 Rückblick</td><td>1 Fotostrecke</td><td>Stimmen, geteilte Gäste-Stories</td><td>etwa 2 Stunden</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Wer</th><th>Aufgabe</th><th>Aufwand</th></tr></thead>
+      <tbody>
+        <tr><th>Social-Media-Rolle</th><td>Monatsplan, Schnitt, Planen, Antworten innerhalb eines Tages, Auswertung</td><td>3 bis 4 Stunden pro Woche</td></tr>
+        <tr><th>Film-Pate oder -Patin</th><td>Filmt bei Probe und Vorstellung nach Liste, lädt alles in einen gemeinsamen Ordner</td><td>1 Stunde pro Probe</td></tr>
+        <tr><th>Ensemble</th><td>Teilt, nimmt an Collabs teil, lädt persönlich ein</td><td>10 Minuten pro Woche</td></tr>
+        <tr><th>Kasse</th><td>Strichliste „Wie habt ihr von uns erfahren?“</td><td>während des Einlasses</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="block" id="zwoelf">
+    <header><h2>9. Die ersten 12 Wochen</h2><p class="note">Haken setzen. Der Stand bleibt in diesem Browser.</p></header>
+    <div class="weeks" id="weeks"></div>
+  </section>
+
+  <section class="block" id="check">
+    <header><h2>10. Selbstcheck: Wie viel Wiederholung steckt drin?</h2><p class="note">Die letzten 30 Beiträge auf Instagram durchgehen und zählen. Die Zahlen bleiben in diesem Browser.</p></header>
+    <div class="audit" id="audit"></div>
+    <div class="bars" id="bars"></div>
+    <p class="verdict" id="verdict"></p>
+  </section>
+
+  <section class="block" id="ideen">
+    <header><h2>11. Ideenbank</h2><p class="note">Alle Ideen lassen sich mit Handy und ohne Budget umsetzen. Nach Säule filtern.</p></header>
+    <div class="bar" id="ideafilter"></div>
+    <ul class="ideas" id="ideas"></ul>
+  </section>
+
+  <section class="block">
+    <header><h2>12. Was wir bewusst nicht tun</h2></header>
+    <ul class="do-dont">
+      <li>Keine gekauften Follower oder Likes. Sie kommen nie ins Theater und verschlechtern die Zahlen.</li>
+      <li>Keine fremden Videos oder Videos mit Wasserzeichen anderer Apps neu hochladen. Instagram empfiehlt nur das Original.</li>
+      <li>Keine langen Hashtag-Listen. Drei bis fünf passende reichen.</li>
+      <li>Keine Bilder von Kindern ohne schriftliche Zustimmung der Eltern, keine Bilder von Gästen ohne deren Zustimmung.</li>
+      <li>Nicht in fremden Gruppen werben, in denen Werbung nicht erwünscht ist.</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">Stand: Dezember 2026. Entwurf zum Besprechen mit dem Team. Angaben mit „geprüft“ stammen von Instagram selbst, die übrigen werden vor der Umsetzung in der App geprüft.</footer>
+
+<script>
+const store = (() => { try { return JSON.parse(localStorage.getItem("okm-growth") || "{}"); } catch { return {}; } })();
+const save = () => { try { localStorage.setItem("okm-growth", JSON.stringify(store)); } catch {} };
+
+/* ---------- 12 weeks ---------- */
+const WEEKS = [
+  ["Woche 1 und 2", "Fundament", ["Profil auf allen Kanälen vereinheitlichen: Kürzel, Bild, Beschreibung auf Türkisch, ein Link", "Highlights aufräumen: Programm, Karten und Anfahrt, Kurse, Kinderclub, Stimmen", "X: angehefteter Beitrag mit Verweis auf Instagram", "Selbstcheck der letzten 30 Beiträge (unten)", "Zahlen von heute notieren: Reichweite Nicht-Follower, Geteilt, Profilaufrufe, Gäste je Vorstellung", "Strichliste an der Kasse einführen"]],
+  ["Woche 3 und 4", "Vorrat anlegen", ["Film-Pate oder -Patin finden", "Erster Drehtag bei einer Probe: 10 bis 15 kurze Clips", "Vorlage für türkische Untertitel festlegen", "Serie starten: „Wer spielt wen“", "Monatsplan auf einer Seite, mit Säulen"]],
+  ["Woche 5 bis 8", "Abwechslung testen", ["2 Reels pro Woche, jede Woche andere Säulen", "Test-Reels ausprobieren, falls die App sie anbietet", "2 gemeinsame Beiträge mit Ensemble oder Partnern", "Für jeden Termin eine Facebook-Veranstaltung", "QR-Code und Fotoecke im Foyer", "Kommentare und Nachrichten innerhalb eines Tages beantworten"]],
+  ["Woche 9 bis 12", "Auswerten und verstärken", ["Die 3 Beiträge mit den meisten Weiterleitungen ansehen: Was haben sie gemeinsam?", "Davon mehr, das Schwächste streichen", "Strichliste auswerten: Woher kommen die Gäste?", "Entscheiden: WhatsApp-Kanal oder Broadcast-Kanal für Stammgäste", "Ziele für die nächsten 12 Wochen festlegen"]],
+];
+document.getElementById("weeks").innerHTML = WEEKS.map(([w, t, items], i) => `
+  <div class="week"><h3>${w} <span>· ${t}</span></h3>
+    ${items.map((x, j) => `<label class="check"><input type="checkbox" data-k="w${i}-${j}"><span>${x}</span></label>`).join("")}
+  </div>`).join("");
+
+/* ---------- self check ---------- */
+const KINDS = [["plakat", "Plakat, Grafik mit Text", "#242322"], ["buehne", "Bühne", "#d41920"], ["menschen", "Menschen", "#1f5fa8"], ["kulissen", "Hinter den Kulissen", "#c2410c"], ["publikum", "Publikum", "#6b21a8"], ["haus", "Haus und Gemeinschaft", "#1f7a4d"], ["reel", "davon Reels", "#8a8a8f"],];
+document.getElementById("audit").innerHTML = KINDS.map(([k, l]) => `<label>${l}<input type="number" min="0" max="30" inputmode="numeric" data-k="a-${k}" placeholder="0"></label>`).join("");
+function audit() {
+  const v = (k) => Math.max(0, Number(store["a-" + k]) || 0);
+  const main = KINDS.slice(0, 6), total = main.reduce((s, [k]) => s + v(k), 0);
+  document.getElementById("bars").innerHTML = total ? KINDS.map(([k, l, c]) => { const p = Math.round(v(k) / total * 100); return `<div><span>${l}</span><i style="width:${Math.min(p, 100)}%;--c:${c}"></i><span>${p} %</span></div>`; }).join("") : "";
+  const msg = [];
+  if (!total) { document.getElementById("verdict").textContent = "Zahlen eintragen, dann erscheint hier die Auswertung."; return; }
+  if (v("plakat") / total > 0.25) msg.push("Mehr als jeder vierte Beitrag ist ein Plakat: Ankündigungen in die Story verlegen, im Feed Menschen und Bühne zeigen.");
+  const used = main.filter(([k]) => v(k) > 0).length;
+  if (used < 4) msg.push(`Nur ${used} von 6 Säulen kommen vor: Das fühlt sich nach Wiederholung an.`);
+  if (v("reel") / total < 0.4) msg.push("Weniger als 40 % Reels: Für neue Menschen sind Reels der wichtigste Weg.");
+  document.getElementById("verdict").textContent = msg.length ? msg.join(" ") : "Gute Mischung. Jetzt in den Statistiken prüfen, welche Säule die meisten Weiterleitungen bringt.";
+}
+
+/* ---------- ideas ---------- */
+const P = { buehne: ["Bühne", "#d41920"], menschen: ["Menschen", "#1f5fa8"], kulissen: ["Hinter den Kulissen", "#c2410c"], publikum: ["Publikum", "#6b21a8"], haus: ["Haus und Gemeinschaft", "#1f7a4d"] };
+const IDEAS = [
+  ["buehne", "Die beste Pointe", "Die lustigste Stelle des Stücks, 15 Sekunden, mit Untertitel. Ende: Datum und Karten."],
+  ["buehne", "Der Satz, den alle zitieren", "Der Satz aus dem Stück, den das Publikum nach dem Abend nachspricht, groß als Untertitel."],
+  ["buehne", "Rate die Szene", "Nur Ton oder nur Requisite zeigen: „Was passiert hier?“ Auflösung in der Story."],
+  ["buehne", "Publikum lacht", "Nur die Gesichter im Saal beim Lachen (mit Zustimmung), dann der Titel."],
+  ["buehne", "Vorher, nachher", "Leerer Saal am Nachmittag, voller Saal am Abend, in 10 Sekunden."],
+  ["menschen", "Wer spielt wen", "Jedes Ensemble-Mitglied stellt die eigene Rolle in drei Sätzen vor. Eine Serie, ein Reel pro Woche."],
+  ["menschen", "Mein erster Auftritt", "Ensemble erzählt vom ersten Mal auf der Bühne."],
+  ["menschen", "Die Menschen hinter der Bühne", "Technik, Licht, Kasse, Maske: wer sie sind, was sie tun."],
+  ["menschen", "Fünf Fragen", "Schnelle Fragen an eine Person, schnelle Antworten: Lieblingsrolle, Lampenfieber, Ritual."],
+  ["menschen", "Gast stellt sich vor", "Gastkünstler grüßt das Nürnberger Publikum, als gemeinsamer Beitrag."],
+  ["kulissen", "Bühnenbau im Zeitraffer", "Vom leeren Raum zur fertigen Kulisse in 15 Sekunden."],
+  ["kulissen", "Versprecher der Woche", "Der lustigste Fehler aus der Probe."],
+  ["kulissen", "In der Maske", "Verwandlung einer Figur, vom Gesicht ohne Schminke bis zur Rolle."],
+  ["kulissen", "Requisite erzählt", "Ein Gegenstand aus dem Stück und seine Geschichte."],
+  ["kulissen", "Countdown aus der Garderobe", "Noch 10 Minuten bis zum Vorhang: Stimmung hinter der Bühne."],
+  ["publikum", "Ein Satz nach dem Vorhang", "Drei Gäste, je ein Satz zum Abend."],
+  ["publikum", "Zum ersten Mal hier", "Jemand, der zum ersten Mal kam, erzählt, wie es war."],
+  ["publikum", "Gäste-Stories teilen", "Stories, in denen das Haus markiert wurde, in der eigenen Story teilen."],
+  ["publikum", "Fotoecke", "Bilder aus der Fotoecke als Karussell, mit Zustimmung."],
+  ["haus", "Ein Tag im Haus", "Was an einem gewöhnlichen Dienstag im Kulturzentrum passiert."],
+  ["haus", "Kinderclub zeigt", "Was die Kinder gelernt haben, mit Zustimmung der Eltern."],
+  ["haus", "Kurs zum Ausprobieren", "Eine Übung aus dem Schauspielkurs zum Nachmachen."],
+  ["haus", "Seit 2003", "Ein altes Foto, ein heutiges: Geschichte des Hauses in einem Karussell."],
+  ["haus", "Welttheatertag", "Am 27. März: Warum Theater, in Stimmen aus dem Ensemble."],
+  ["haus", "Wir suchen", "Mitmachen: Technik, Kasse, Bühne. Persönlich, mit Gesicht."],
+];
+const filter = document.getElementById("ideafilter");
+filter.innerHTML = `<button class="chip" type="button" data-f="" aria-pressed="true">Alle</button>` + Object.entries(P).map(([k, [l]]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="false">${l}</button>`).join("");
+document.getElementById("ideas").innerHTML = IDEAS.map(([p, t, d]) => `<li data-p="${p}" style="--c:${P[p][1]}"><small>${P[p][0]}</small><b>${t}</b><span>${d}</span></li>`).join("");
+filter.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-f]"); if (!b) return;
+  filter.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  document.querySelectorAll("#ideas li").forEach((li) => { li.hidden = !!b.dataset.f && li.dataset.p !== b.dataset.f; });
+});
+
+/* ---------- stored inputs ---------- */
+document.querySelectorAll("[data-k]").forEach((el) => {
+  const k = el.dataset.k;
+  if (el.type === "checkbox") { el.checked = !!store[k]; el.addEventListener("change", () => { store[k] = el.checked; save(); }); }
+  else { el.value = store[k] ?? ""; el.addEventListener("input", () => { store[k] = el.value; save(); audit(); }); }
+});
+audit();
+</script>
+</body>
+</html>

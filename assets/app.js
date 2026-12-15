@@ -82,7 +82,8 @@
 
   /* Preview another day with ?date=2027-01-20 in the address. */
   const preview = new URLSearchParams(location.search).get("date");
-  const isPreview = /^\d{4}-\d{2}-\d{2}$/.test(preview || "");
+  /* A pretend day must be a real date in a sensible year; half-typed years such as 0002 are ignored. */
+  const isPreview = /^(20\d\d|21\d\d)-\d{2}-\d{2}$/.test(preview || "") && !Number.isNaN(Date.parse(preview));
   const now = isPreview ? `${preview}T12:00` : berlin(Date.now());
   const cutoff = isPreview ? `${preview}T09:00` : berlin(Date.now() - 3 * 36e5);
   const today = now.slice(0, 10);

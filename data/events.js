@@ -48,14 +48,37 @@ window.OKM_DATA = {
     },
     {
       id: "cehov-2026-12-19",
-      start: "2026-12-19T20:00",
+      start: "2026-12-19T20:30",
       title: "Anton Çehov Öyküleri: Her Şey Hikâye",
       genre: "storytelling",
       kind: "guest",
-      status: "cancelled",
+      price: 16.52,
+      priceFrom: true,
+      image: "poster-cehov.webp",
+      tickets: "https://www.eventim-light.com/de/a/627bbd5a4a6dfb00f403b47c/e/6b207f42d98645fb4cc03ccb",
       text: {
-        de: "Erzähltheater mit Geschichten von Anton Tschechow.",
-        tr: "Anton Çehov'un öyküleriyle anlatı tiyatrosu."
+        de: "Erzähltheater mit Geschichten von Anton Tschechow, nüchtern und eindringlich: Stimme und Raum verweben Alltag und Sehnsucht in klaren Bildern. Zwei Akte, Regie: Harun Türköz.",
+        tr: "Anton Çehov'un öyküleriyle anlatı tiyatrosu: ses ve mekân, gündelik hayatı ve özlemi sade, çarpıcı imgelerde buluşturuyor. İki perde, yöneten: Harun Türköz."
+      }
+    },
+    {
+      id: "yilbasi-2026-12-31",
+      start: "2026-12-31T20:30",
+      title: "Objektif Yılbaşı Partisi 2027",
+      by: "Kâbus Kerim & DJ Toprak",
+      genre: "party",
+      kind: "own",
+      price: 32.04,
+      atVenue: 30,
+      image: "poster-yilbasi.webp",
+      tickets: "https://www.eventim-light.com/de/a/627bbd5a4a6dfb00f403b47c/e/6b207799f9d2eceb8f756671",
+      text: {
+        de: "Jahresausklang im Theater mit DJ-Sets, Tanz, Sketchen und interaktiven Spielen. Warme und kalte Snacks sowie alkoholfreie Getränke sind im Preis enthalten.",
+        tr: "Tiyatroda yılbaşı: DJ setleri, dans, skeçler ve interaktif yarışmalar. Sıcak ve soğuk atıştırmalıklar ile alkolsüz içecekler fiyata dahil."
+      },
+      details: {
+        de: "Kâbus Kerim und DJ Toprak bringen Musik auf die Bühne, dazu gibt es Sketche, Tanz und interaktive Spiele. Einlass ab 20:30 Uhr. Im Preis sind warme und kalte Snacks und alkoholfreie Getränke enthalten. Laut Plakat ist eine Reservierung erforderlich.",
+        tr: "Kâbus Kerim ve DJ Toprak sahnede müzik yapıyor, ayrıca skeçler, dans ve interaktif yarışmalar var. Giriş saat 20:30. Fiyata sıcak ve soğuk atıştırmalıklar ile alkolsüz içecekler dahildir. Afişe göre rezervasyon gereklidir."
       }
     },
     {
