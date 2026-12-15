@@ -281,8 +281,9 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: .95rem; }
 /* ---------- page of one show ---------- */
 .event { padding-block: clamp(32px, 4vw, 56px) var(--gap); }
 .event .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px clamp(32px, 6vw, 96px); align-items: center; }
-.event-stage { display: grid; place-items: center; aspect-ratio: 1; background: linear-gradient(90deg, var(--mist) 50%, var(--red) 50%); }
-.event-stage img { width: min(355px, 66%); box-shadow: 0 18px 44px rgb(36 35 34 / .34); }
+.event-stage { position: relative; aspect-ratio: 1; overflow: hidden; }
+.slide-poster { display: grid; place-items: center; background: linear-gradient(90deg, var(--mist) 50%, var(--red) 50%); }
+.slide-poster img { width: min(355px, 66%); box-shadow: 0 18px 44px rgb(36 35 34 / .34); }
 .day-disc { container-type: inline-size; display: grid; place-content: center; justify-items: center; width: 74%; aspect-ratio: 1; border: clamp(10px, 1.15vw, 17px) solid var(--ink); border-radius: 50%; background: linear-gradient(90deg, #fff 50%, var(--red) 50%); box-shadow: inset 0 0 0 clamp(7px, .8vw, 12px) #fff; line-height: 1; }
 .day-disc b, .day-disc span { display: block; color: transparent; background: linear-gradient(90deg, var(--ink) 50%, #fff 50%) center / 100cqw 100% no-repeat; -webkit-background-clip: text; background-clip: text; width: 100cqw; text-align: center; }
 .day-disc b { font-size: 46cqw; font-weight: 800; letter-spacing: -.05em; text-indent: -.05em; font-variant-numeric: lining-nums; }
@@ -438,7 +439,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--red); outli
   .plays, .duo, .duo.wide-img, .feature, .contact, .contact.two, form, .event .wrap, .fest-hero .wrap, .fest-teaser .wrap, .member .wrap { grid-template-columns: minmax(0, 1fr); }
   .event { padding-top: 0; }
   .event-stage { margin-inline: calc(-1 * var(--pad)); aspect-ratio: 5 / 4; }
-  .event-stage img { width: auto; max-height: 86%; max-width: 70%; height: 300px; }
+  .slide-poster img { width: auto; max-height: 86%; max-width: 70%; height: 300px; }
   .day-disc { width: auto; height: 84%; }
   .event-facts .btn, .event-facts .buy-col { width: 100%; }
   .event-text { gap: 18px; }
@@ -555,12 +556,6 @@ html:has(.res[open]) { overflow: hidden; }
 }
 
 /* Photos and videos of a show (app.js, data/gallery.js) */
-.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 10px; }
-.shots button { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: var(--ink); cursor: zoom-in; }
-.shots img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
-.shots button:hover img, .shots button:focus-visible img { transform: scale(1.04); }
-.shots button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-.shots .voice-tag { position: absolute; top: 8px; left: 8px; background: var(--white); color: var(--ink); }
 .shot-play { position: absolute; inset: 0; width: 56px; height: 56px; margin: auto; border-radius: 50%; background: rgb(0 0 0 / .55); }
 .shot-play::after { content: ""; position: absolute; top: 17px; left: 22px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent var(--white); }
 .arch-tag { margin-left: 8px; padding: 1px 8px; border-radius: 3px; background: var(--red); color: var(--white); font-size: .8rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
@@ -581,7 +576,6 @@ html:has(.lb[open]) { overflow: hidden; }
 .lb-next { right: 10px; }
 .lb.is-single .lb-prev, .lb.is-single .lb-next { display: none; }
 @media (max-width: 760px) {
-  .shots { grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .lb-stage { padding: 64px 0 0; }
   .lb-prev, .lb-next { background: rgb(0 0 0 / .45); }
 }
@@ -621,20 +615,6 @@ button.past-cover:focus-visible { outline: 3px solid var(--red); outline-offset:
 .students { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 6px; font-weight: 600; }
 .students .voice-tag { font-size: .75rem; padding: 0 6px; }
 
-/* ---------- show page: photos and teaser under the poster ---------- */
-.event .wrap { grid-template-areas: "stage body" "media body"; grid-template-rows: auto 1fr; align-items: start; }
-.event-stage { grid-area: stage; }
-.event-body { grid-area: body; }
-.event-media { grid-area: media; display: grid; gap: 14px; align-content: start; }
-.event-media h2 { font-size: 1.4rem; }
-.event-media .shots { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
-.event-media .shots li:first-child:has(.shot-play) { grid-column: 1 / -1; }
-.event-media .shots li:first-child:has(.shot-play) button { aspect-ratio: 16 / 9; }
-.event-media .voice-note { margin-top: 0; }
-@media (max-width: 760px) {
-  .event .wrap { grid-template-areas: "stage" "body" "media"; grid-template-rows: none; }
-}
-
 /* ---------- names that open a card ---------- */
 .people { display: flex; flex-wrap: wrap; gap: 8px 6px; }
 .person { min-height: 36px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: .95rem; cursor: pointer; }
@@ -668,3 +648,39 @@ button.past-cover:focus-visible { outline: 3px solid var(--red); outline-offset:
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* The page title says it: only the filters stay above the list. */
 #termine .sec-head { justify-content: flex-start; margin-bottom: 24px; }
+
+/* ---------- show page: the poster, then photos and videos in one row ---------- */
+.slides { position: absolute; inset: 0; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; }
+.slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide-shot { background: var(--ink); }
+.slide-shot > button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.slide-shot > button[data-play] { cursor: pointer; }
+.slide-shot img, .slide-shot video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.slide-shot video { object-fit: contain; background: #000; }
+.slide-shot .voice-tag { position: absolute; top: 12px; left: 12px; background: var(--white); color: var(--ink); }
+.car-btn { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 2px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 2px 8px rgb(36 35 34 / .25); }
+.car-btn:hover { border-color: var(--ink); }
+.car-btn svg { width: 22px; height: 22px; }
+.car-prev { left: 12px; }
+.car-next { right: 12px; }
+.at-start .car-prev, .at-end .car-next { display: none; }
+.car-dots { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; z-index: 2; display: flex; padding: 2px 6px; border-radius: 999px; background: rgb(255 255 255 / .92); box-shadow: 0 1px 6px rgb(36 35 34 / .25); }
+.car-dots button { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.car-dots button::before { content: ""; position: absolute; inset: 0; margin: auto; width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; }
+.car-dots button[aria-current="true"]::before { background: var(--ink); }
+.car-btn:focus-visible, .car-dots button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.carousel-note { display: grid; gap: 8px; }
+.carousel-note[hidden] { display: none; }
+
+/* ---------- show page: the round buttons share a row with the ticket button ---------- */
+.event-buy { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 14px 18px; width: 100%; }
+.event-buy .buy-col { justify-items: stretch; }
+.event-buy .buy-col .btn { width: 100%; }
+@media (max-width: 760px) {
+  .event-buy { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- programme: every show sits on its own band, every other one slightly tinted ---------- */
+.ev { margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); border-bottom: 0; }
+.ev.is-alt { background: var(--mist); }

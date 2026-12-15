@@ -20,7 +20,7 @@
       sample: "Beispiel", sampleName: "Vorname", sampleText: "Hier steht, was ein Gast über den Abend schreibt: was gefallen hat und worauf man sich einstellen kann.",
       photo: "Foto", video: "Video", photos: "Fotos", pickYear: "Jahr wählen",
       nPhotos: (n) => (n === 1 ? "1 Foto" : `${n} Fotos`), nVideos: (n) => (n === 1 ? "1 Video" : `${n} Videos`), close: "Schließen", prev: "Vorheriges", nextShot: "Nächstes",
-      soon: "Nach der Vorstellung erscheinen hier Fotos und Videos vom Abend.", noShots: "Von diesem Abend gibt es noch keine Fotos und Videos.",
+      carousel: "Plakat, Fotos und Videos", slideOf: (i, n) => `Bild ${i} von ${n}`,
       reserve: (fee) => `Ticket reservieren · ${fee}`, reserveNote: (fee, door) => `Für ${fee} ist dir ein Ticket sicher. Du kaufst es an der Kasse zum normalen Preis${door ? ` (${door})` : ""}.`,
       resTitle: "Ticket reservieren (Demo, es wird nichts gebucht)", seats: "Tickets", fewer: "Ein Ticket weniger", more: "Ein Ticket mehr", firstName: "Vorname", email: "E-Mail",
       go: "Weiter", back: "Zurück", pay: (sum) => `${sum} bezahlen (Demo)`, yourCode: "Dein Code", payAtDoor: (n, each) => `An der Kasse kaufen: ${n} × ${each}`,
@@ -47,7 +47,7 @@
       sample: "Örnek", sampleName: "Ad", sampleText: "Burada bir seyircinin gece hakkında yazdıkları yer alır: neyi beğendiği ve neye hazırlıklı olunabileceği.",
       photo: "Fotoğraf", video: "Video", photos: "Fotoğraflar", pickYear: "Yıl seçin",
       nPhotos: (n) => `${n} fotoğraf`, nVideos: (n) => `${n} video`, close: "Kapat", prev: "Önceki", nextShot: "Sonraki",
-      soon: "Gösteriden sonra akşamın fotoğraf ve videoları burada yer alacak.", noShots: "Bu akşamdan henüz fotoğraf ya da video yok.",
+      carousel: "Afiş, fotoğraflar ve videolar", slideOf: (i, n) => `${n} görselden ${i}.`,
       reserve: (fee) => `Bilet ayırt · ${fee}`, reserveNote: (fee, door) => `${fee} ile biletiniz garanti. Biletinizi gişede normal fiyattan${door ? ` (${door})` : ""} satın alırsınız.`,
       resTitle: "Bilet ayırtma (demo, hiçbir şey ayrılmaz)", seats: "Bilet sayısı", fewer: "Bir bilet azalt", more: "Bir bilet artır", firstName: "Ad", email: "E-posta",
       go: "Devam", back: "Geri", pay: (sum) => `${sum} öde (demo)`, yourCode: "Kodunuz", payAtDoor: (n, each) => `Gişede satın alınacak: ${n} × ${each}`,
@@ -189,6 +189,7 @@
         <h${box.dataset.level || 3} class="ev-month-name">${fmt(`${m}-01`, { month: "long" })} <span>${m.slice(0, 4)}</span></h${box.dataset.level || 3}>
         <ol>${list.map(row).join("")}</ol>
       </section>`).join("");
+    $$(".ev", box).forEach((li, i) => li.classList.toggle("is-alt", i % 2 === 1));
   };
   $$("[data-list]").forEach((box) => renderList(box));
 
@@ -228,7 +229,7 @@
       ${off || past
         ? `<p class="event-state">${off ? `<b>${L.cancelled}.</b> ${L.off}` : L.over}</p>
            <a class="btn" href="index.html#termine">${L.toProgramme}</a>`
-        : `<div class="event-buy">${buy}${tools}</div>`}`;
+        : `<div class="event-buy">${tools}${buy}</div>`}`;
     if (location.hash === "#reservieren") $("#reservieren")?.scrollIntoView({ block: "center" });
     const disc = $("[data-day]");
     if (disc) disc.innerHTML = `<b>${fmt(e.start, { day: "numeric" })}</b><span>${fmt(e.start, { month: "long" })}</span>`;
@@ -328,25 +329,62 @@
     show(i);
   };
 
-  $$("[data-gallery]").forEach((grid) => {
-    const id = grid.dataset.gallery;
-    const list = shotsOf(id);
-    const e = all.find((x) => x.id === id);
-    if (!list.length) { grid.innerHTML = `<p class="ev-empty">${e && e.start > cutoff ? L.soon : L.noShots}</p>`; return; }
-    list.title = grid.dataset.galleryTitle;
-    grid.innerHTML = `<ul class="shots">${list.map((m, i) => `
-      <li${m.sample ? ' class="is-sample"' : ""}><button type="button" data-shot="${i}">
-        <img src="${esc(m.thumb)}" alt="${esc(m.alt?.[lang] || L.shotAlt(m.video ? L.video : L.photo, list.title))}" loading="lazy">
-        ${m.video ? `<span class="shot-play" aria-hidden="true"></span>` : ""}${m.sample || m.label ? `<span class="voice-tag">${m.sample ? L.sample : esc(m.label[lang])}</span>` : ""}</button></li>`).join("")}
-    </ul>`;
-    grid.addEventListener("click", (ev) => {
-      const btn = ev.target.closest("[data-shot]");
+  /* ---------- the poster of a show and its photos and videos in one row: swipe, arrows or dots ---------- */
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $$("[data-carousel]").forEach((stage) => {
+    const list = shotsOf(stage.dataset.carousel).filter((m) => !m.poster);
+    if (!list.length) return;
+    list.title = stage.dataset.galleryTitle;
+    const track = $("[data-slides]", stage);
+    const count = list.length + 1;
+    const tag = (m) => (m.sample || m.label ? `<span class="voice-tag">${m.sample ? L.sample : esc(m.label[lang])}</span>` : "");
+    const alt = (m) => esc(m.alt?.[lang] || L.shotAlt(m.video ? L.video : L.photo, list.title));
+    track.insertAdjacentHTML("beforeend", list.map((m, i) => `
+      <div class="slide slide-shot">
+        ${m.video
+          ? `<button type="button" data-play="${i}" aria-label="${L.video}: ${esc(list.title)}"><img src="${esc(m.still)}" alt="" loading="lazy"><span class="shot-play" aria-hidden="true"></span></button>`
+          : `<button type="button" data-shot="${i}"><img src="${esc(m.src)}" alt="${alt(m)}" loading="lazy"></button>`}
+        ${tag(m)}
+      </div>`).join(""));
+    stage.setAttribute("role", "group");
+    stage.setAttribute("aria-roledescription", "carousel");
+    stage.setAttribute("aria-label", L.carousel);
+    stage.insertAdjacentHTML("beforeend", `
+      <button class="car-btn car-prev" type="button" data-go="-1" aria-label="${L.prev}">${ICON("M15 5l-7 7 7 7")}</button>
+      <button class="car-btn car-next" type="button" data-go="1" aria-label="${L.nextShot}">${ICON("M9 5l7 7-7 7")}</button>
+      <div class="car-dots">${Array.from({ length: count }, (_, i) => `<button type="button" data-dot="${i}" aria-label="${L.slideOf(i + 1, count)}"></button>`).join("")}</div>`);
+    $("[data-carousel-note]")?.removeAttribute("hidden");
+
+    let now = 0;
+    let frame = 0;
+    const go = (i, instant = false) => track.scrollTo({ left: Math.max(0, Math.min(count - 1, i)) * track.clientWidth, behavior: instant || reduceMotion ? "auto" : "smooth" });
+    const sync = () => {
+      now = Math.round(track.scrollLeft / track.clientWidth);
+      $$("[data-dot]", stage).forEach((d, i) => d.setAttribute("aria-current", String(i === now)));
+      stage.classList.toggle("at-start", now === 0);
+      stage.classList.toggle("at-end", now === count - 1);
+      $$("video", track).forEach((v) => { if (v.closest(".slide") !== track.children[now]) v.pause(); });
+    };
+    track.addEventListener("scroll", () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(sync); }, { passive: true });
+    addEventListener("resize", () => { go(now, true); });
+    stage.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button");
       if (!btn) return;
-      openViewer(list, Number(btn.dataset.shot));
+      if (btn.dataset.go) go(now + Number(btn.dataset.go));
+      else if (btn.dataset.dot) go(Number(btn.dataset.dot));
+      else if (btn.dataset.shot) openViewer(list, Number(btn.dataset.shot));
+      else if (btn.dataset.play) {
+        const m = list[Number(btn.dataset.play)];
+        btn.replaceWith(Object.assign(document.createElement("video"), { src: m.src, poster: m.still, controls: true, playsInline: true, autoplay: true }));
+      }
     });
+    stage.addEventListener("keydown", (ev) => {
+      if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { ev.preventDefault(); go(now + (ev.key === "ArrowLeft" ? -1 : 1)); }
+    });
+    sync();
+    /* A link to #galerie opens on the first photo. */
+    if (location.hash === "#galerie") go(1, true);
   });
-  /* The pictures make the page longer after the browser jumped to #galerie: jump again. */
-  if (location.hash === "#galerie") $("#galerie")?.scrollIntoView();
 
   /* ---------- what the house needs: data/needs.js, plus marked samples with ?beispiel ---------- */
   const sample = (kind, icon, de, tr, extra = {}) => ({ kind, icon, title: { de, tr }, sample: true, ...extra });
@@ -744,7 +782,14 @@
   const dayInput = $('[data-demo="date"]');
   if (dayInput) {
     dayInput.value = isPreview ? preview : "";
-    dayInput.addEventListener("change", () => goWith("date", dayInput.value || null));
+    /* Typing 2026 passes through 0002, 0020, 0202: wait for a finished, sensible date, and leave the field alone until then. */
+    let wait = 0;
+    const apply = () => {
+      const year = Number(dayInput.value.slice(0, 4));
+      if (dayInput.value && year >= 2000 && year <= 2100 && dayInput.value !== preview) goWith("date", dayInput.value);
+    };
+    dayInput.addEventListener("change", () => { clearTimeout(wait); wait = setTimeout(apply, 900); });
+    dayInput.addEventListener("blur", () => { clearTimeout(wait); apply(); });
     $('[data-demo="today"]').hidden = !isPreview;
     $('[data-demo="today"]').addEventListener("click", () => goWith("date", null));
   }

@@ -64,3 +64,6 @@ td.now { color: var(--muted); width: 32%; }
 td.new { font-weight: 600; }
 
 @media print { .top, .bar, .btn, .toc { display: none !important; } details { break-inside: avoid; } }
+
+/* The menu wraps to several lines on a phone: let it scroll away. */
+@media (max-width: 600px) { .top { position: static; } html { scroll-padding-top: 12px; } }
